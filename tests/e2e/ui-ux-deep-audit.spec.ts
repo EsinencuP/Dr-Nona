@@ -757,12 +757,12 @@ test.describe("7 · Interaction polish", () => {
     const input = page.getByRole("searchbox", { name: "Поиск по названию" });
     await expect(input).toBeVisible();
     const cards = page.locator(".catalog-grid .product-card");
-    await expect(cards).toHaveCount(50);
+    await expect(cards).toHaveCount(51);
     await input.fill("404001");
     await expect(cards).toHaveCount(1);
     await expect(cards.getByRole("heading", { name: "Dynamic Cream" })).toBeVisible();
     await input.clear();
-    await expect(cards).toHaveCount(50);
+    await expect(cards).toHaveCount(51);
   });
 
   test("form validation: errors appear without navigation", async ({ page }) => {

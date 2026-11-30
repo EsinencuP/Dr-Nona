@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import * as cheerio from "cheerio";
 import { blocksText, discoverLinks, parseMoldovaProductHtml, sourceIdentity } from "./moldova-product-content-lib.mjs";
+import { isLocalProduct } from "../src/product-copy-policy.mjs";
 
 const origin = "https://www.drnona.md";
 const readJson = async path => JSON.parse(await readFile(path, "utf8"));
@@ -65,8 +66,11 @@ function copyFrom(parsed, sourceUrl) {
 
 async function main() {
   await mkdir(cacheDir, { recursive: true });
-  const existing = await readJson("src/data/products.json");
+  const allExisting = await readJson("src/data/products.json");
   const existingRo = await readJson("src/data/products-ro.json");
+  // Owner-added products that drnona.md does not list are kept verbatim and never re-imported.
+  const local = allExisting.filter(isLocalProduct);
+  const existing = allExisting.filter(p => !isLocalProduct(p));
   const review = await readJson("src/data/products-ro-review.json");
   const byIdentity = new Map(existing.map(p => [sourceIdentity(new URL(p.sourceUrl).pathname), p]));
   const ruCategories = await discover("ru");
@@ -111,6 +115,10 @@ async function main() {
   const manifest = { schemaVersion: 1, method: "Live category discovery; original page text; emoji removal only. SKU retained as historical identity metadata, not reverified from drnona.com.", categories: { ru: ruCategories, ro: roCategories }, records: records.sort((a,b) => `${a.slug}:${a.locale}`.localeCompare(`${b.slug}:${b.locale}`)), errors };
   await writeFile(`${cacheDir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
   if (errors.length) throw new Error(`Import incomplete; source datasets were not written:\n${errors.join("\n")}`);
+  for (const product of local) {
+    products.push(product);
+    romanian[product.slug] = existingRo[product.slug];
+  }
   products.sort((a,b) => a.officialOrder - b.officialOrder);
   const orderedRo = Object.fromEntries(products.map(p => [p.slug, romanian[p.slug]]));
   if (process.argv.includes("--write")) {

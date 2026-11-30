@@ -206,8 +206,8 @@ describe("Dr. Nona application", () => {
   });
 
   test("publishes all current products with explicit nulls for unavailable fields", () => {
-    expect(allProducts).toHaveLength(50);
-    expect(products).toHaveLength(50);
+    expect(allProducts).toHaveLength(51);
+    expect(products).toHaveLength(51);
     expect(
       allProducts.filter((product) => product.publicationStatus === "draft")
     ).toHaveLength(0);

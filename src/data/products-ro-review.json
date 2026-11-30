@@ -308,6 +308,12 @@
       "longDescription": "pending",
       "ingredients": "pending",
       "howToUse": "pending"
+    },
+    "faya-deodorant": {
+      "shortDescription": "approved",
+      "longDescription": "approved",
+      "ingredients": "pending",
+      "howToUse": "pending"
     }
   },
   "evidence": {
@@ -1034,6 +1040,19 @@
           "reason": "Source field absent; a Romanian absence notice is published, not invented product information."
         }
       ]
+    },
+    "faya-deodorant": {
+      "decisionId": "USER-DIRECT-DECISION-3-2026-11-30",
+      "decisionDate": "2026-11-30",
+      "decisionReference": "docs/DECISIONS.md#D-077",
+      "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+      "officialSourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+      "sourceDataset": "src/data/products.json",
+      "sourceHash": "55816c2a5b6543b65083a4804339e84065292e4439c19deaa79a13ff6b5bfb9e",
+      "translationHash": "73bf65253d4694a8c27ec5c005d433128ff59bd07fa3d857a3d0eb65df3e7878",
+      "method": "owner-approved-local-copy",
+      "claimsApproval": "not-applicable: no claims detected",
+      "sourceIssues": []
     }
   }
 }

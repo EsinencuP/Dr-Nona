@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 for (const locale of ["ru", "ro"]) {
   test(`${locale}: every card shows its verified package size opposite the category`, async ({ page }) => {
     await page.goto(`/${locale}/products`);
-    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
-    await expect(page.locator(".catalog-grid .product-card__volume")).toHaveCount(50);
+    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
+    await expect(page.locator(".catalog-grid .product-card__volume")).toHaveCount(51);
     await page.addStyleTag({ content: ".catalog-grid .product-card { content-visibility: visible !important; }" });
     for (const [name, volume] of [["Solaris Body Lotion", 250], ["Hand and Nail Cream", 50], ["Dynamic Cream", 50], ["IMUNSEEN", 125]] as const) {
       const card = page.locator(".catalog-grid .product-card").filter({ has: page.getByRole("heading", { name, exact: true }) });

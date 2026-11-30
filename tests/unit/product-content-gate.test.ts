@@ -16,16 +16,16 @@ describe("product content publication gate", () => {
       .filter((product) => product.image === "/brand/product-placeholder.svg")
       .map((product) => product.slug);
 
-    expect(normalizedImages).toHaveLength(50);
+    expect(normalizedImages).toHaveLength(51);
     expect(placeholders).toEqual([]);
     expect(allProducts.every((product) => !("cardImage" in product))).toBe(true);
   });
 
-  test("accepts all 50 current products, including explicitly unavailable fields", () => {
+  test("accepts all 51 current products, including explicitly unavailable fields", () => {
     const report = evaluateProductDataset(sourceProducts);
 
     expect(report.errors).toEqual([]);
-    expect(report.published).toBe(50);
+    expect(report.published).toBe(51);
     expect(report.drafts).toBe(0);
     expect(
       report.assessments.find(

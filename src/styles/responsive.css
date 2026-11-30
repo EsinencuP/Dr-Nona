@@ -1174,10 +1174,6 @@
   .footer-grid {
     padding-bottom: 30px;
   }
-
-  .footer-brand p {
-    margin-top: 14px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

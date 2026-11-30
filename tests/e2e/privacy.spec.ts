@@ -60,7 +60,9 @@ for (const locale of ["ru", "ro"] as const) {
     await expect(page).toHaveURL(`${prefix}/privacypolicy`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(locale === "ro" ? "Politica de confidențialitate" : "Политика конфиденциальности");
     await page.locator(".privacy-notice").getByRole("button", { name: reject, exact: true }).click();
-    await expect(page.locator(".privacy-page__status")).toContainText(locale === "ro" ? "IDNO" : "IDNO");
+    await expect(page.locator(".privacy-page__status")).toBeVisible();
+    await expect(page.locator(".privacy-page #scope")).toContainText("1002600048250");
+    await expect(page.locator(".footer-brand > p")).toHaveCount(0);
     await expect(page.locator(".privacy-storage-list")).toContainText("session_product_history");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -72,7 +74,7 @@ test("refusal does not block a form and does not authorize attribution through i
   await page.route("**/api/applications", async (route) => {
     received = route.request().postDataJSON();
     await route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({
-      ok: true, requestId: "privacy-test", delivery: { telegram: "sent" },
+      ok: true, accepted: true, requestId: "privacy-test", delivery: { telegram: "sent" },
     }) });
   });
   await page.goto("/contactus?products=lord-deodorant&utm_source=not-permitted");
@@ -83,7 +85,7 @@ test("refusal does not block a form and does not authorize attribution through i
   await page.getByLabel("Регион доставки (Молдова)").selectOption("Кишинёв");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Оформить заказ", exact: true }).click();
-    await page.getByRole("dialog", { name: "Спасибо!" }).getByRole("button", { name: "Закрыть", exact: true }).click();
+    await page.getByRole("dialog", { name: "Благодарим за заказ!" }).getByRole("button", { name: "Закрыть", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Статус заказа" })).toBeVisible();
   expect(received).toMatchObject({ consentAccepted: true, productSlugs: ["lord-deodorant"] });
   expect(received).not.toHaveProperty("utmSource");

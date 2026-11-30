@@ -84,7 +84,7 @@ for (const locale of ["ru", "ro"]) {
   test(`${locale}: category labels and counts fit across the responsive matrix`, async ({ page }) => {
     test.setTimeout(60_000);
     await page.goto(`/${locale}/products`);
-    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 375, 430, 720, 768, 1024, 1440, 1920, 2048]) {
       await page.setViewportSize({ width, height: 900 });

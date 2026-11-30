@@ -47,3 +47,6 @@ prisma/dev.db
 prisma/dev.db-journal
 
 .vercel
+
+# Bundled VPS catalogue server
+dist-server/

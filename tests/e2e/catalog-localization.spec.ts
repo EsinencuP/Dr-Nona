@@ -6,7 +6,7 @@ const testBaseUrl = process.env.SITE_URL ?? `http://127.0.0.1:${process.env.PLAY
 
 test("Romanian alphabet sorting places S before Ș in both directions", async ({ page }, testInfo) => {
   await page.goto("/ro/products");
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
   if (testInfo.project.name === "chromium-mobile") await page.getByRole("button", { name: "Căutare și sortare", exact: true }).click();
   const sorting = page.getByRole("combobox", { name: "Sortare", exact: true });
   await sorting.selectOption("az");
@@ -30,7 +30,7 @@ test("Romanian catalogue keeps English headings with Romanian product names belo
   await page.goto("/ro/products");
 
   await expect(page.locator("html")).toHaveAttribute("lang", "ro");
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
   for (const [title, subtitle] of [
     ["Dynamic Cream", "Cremă Dynamic"],
     ["Solaris Body Lotion", "Loțiune de corp Solaris"],
@@ -161,7 +161,7 @@ test("Romanian error states keep localized UI and noindex metadata without a fal
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   await page.locator(".not-found__actions").getByRole("link", { name: "Vezi catalogul", exact: true }).click();
   await expect(page).toHaveURL(/\/ro\/products$/u);
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
 
   await page.goto("/ro/bad-request");
   await expect(page).toHaveURL(/\/bad-request$/u);

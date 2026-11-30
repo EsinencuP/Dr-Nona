@@ -15,7 +15,7 @@ The run covers repository hygiene, documentation consistency, architecture, cont
 - **Base commit**: `a57d149`
 - **Repository state**: product-detail redesign and QA worktree; commit and push follow this report
 - **Environment**: Windows, Node 22.23.1, npm 10.9.8, Chromium desktop/mobile
-- **Products**: 50 source, 50 published, 0 drafts
+- **Products**: 51 source, 51 published, 0 drafts (2026-11-30: `Deodorant ( FAYA )` added, D-074)
 - **Official content records**: 137
 - **Claims**: 399 total, 0 approved, 399 pending, 0 rejected
 <!-- build-identity:end -->

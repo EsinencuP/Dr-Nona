@@ -9,6 +9,7 @@ export default tseslint.config(
     ignores: [
       "coverage",
       "dist",
+      "dist-server",
       "artifacts",
       "node_modules",
       "playwright-report",

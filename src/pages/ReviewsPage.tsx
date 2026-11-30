@@ -148,9 +148,6 @@ export default function ReviewsPage() {
       <PageBreadcrumbs current={copy.title} />
       <header className="reviews-header">
         <h1>{copy.title}</h1>
-        <a className="button button--primary" href="#write-review">
-          {copy.write}
-        </a>
       </header>
       <div className="reviews-layout">
         <section aria-label={copy.all}>

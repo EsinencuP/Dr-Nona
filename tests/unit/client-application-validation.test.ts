@@ -37,9 +37,9 @@ describe("client application validation", () => {
     if (!result.success) expect(result.fieldErrors).toHaveProperty("type");
   });
 
-  test("preserves quantity boundaries for all 50 published products", () => {
+  test("preserves quantity boundaries for all 51 published products", () => {
     const products = productsJson as Array<{ slug: string }>;
-    expect(products).toHaveLength(50);
+    expect(products).toHaveLength(51);
     const allowed = new Set(products.map((product) => product.slug));
 
     for (const product of products) {

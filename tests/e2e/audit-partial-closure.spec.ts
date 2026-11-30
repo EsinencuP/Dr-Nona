@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 for (const locale of ["ru", "ro"]) {
   test(`${locale}: an unrelated long catalogue title does not inflate the first row`, async ({ page }) => {
     await page.goto(`/${locale}/products`);
-    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
     await page.evaluate(() => document.fonts.ready);
     for (const width of [375, 1440]) {
       await page.setViewportSize({ width, height: 900 });

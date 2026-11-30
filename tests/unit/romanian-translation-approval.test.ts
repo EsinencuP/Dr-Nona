@@ -7,6 +7,7 @@ import review from "../../src/data/products-ro-review.json";
 
 import { hasCurrentTranslationApproval, romanianFields, translationFingerprint } from "../../scripts/romanian-translation-approval-lib.mjs";
 import { getProductCopy } from "../../src/claims";
+import { isLocalProduct } from "../../src/product-copy-policy.mjs";
 import { loadProductData } from "../../src/data";
 
 afterEach(() => {
@@ -19,9 +20,14 @@ describe("Romanian product copy review", () => {
     expect(Object.keys(translations).sort()).toEqual(sources.map(p => p.slug).sort());
     for (const source of sources) {
       const copy = translations[source.slug as keyof typeof translations];
-      expect(hasCurrentTranslationApproval(source, copy, review), source.slug).toBe(false);
-      for (const field of ["shortDescription", "longDescription", "ingredients", "howToUse"] as const) {
-        expect(review.products[source.slug as keyof typeof review.products][field]).toBe("pending");
+      // Verbatim Moldova originals await editorial review (P0-LOCALE); owner-added local
+      // products carry their own direct approval (D-077).
+      const approvedLocally = isLocalProduct(copy);
+      expect(hasCurrentTranslationApproval(source, copy, review), source.slug).toBe(approvedLocally);
+      if (!approvedLocally) {
+        for (const field of ["shortDescription", "longDescription", "ingredients", "howToUse"] as const) {
+          expect(review.products[source.slug as keyof typeof review.products][field]).toBe("pending");
+        }
       }
       for (const field of romanianFields) {
         const value = copy[field as keyof typeof copy];
@@ -62,8 +68,10 @@ describe("Romanian product copy review", () => {
   it("preserves original Romanian fields without promoting editorial or legal status", async () => {
     const { products } = await loadProductData("ro");
     for (const product of products) {
-      const copy = publicTranslations[product.slug as keyof typeof publicTranslations];
       const source = translations[product.slug as keyof typeof translations];
+      // Owner-added local products have no Moldova original; their gate is covered below.
+      if (isLocalProduct(source)) continue;
+      const copy = publicTranslations[product.slug as keyof typeof publicTranslations];
       for (const field of ["shortDescription", "longDescription", "ingredients", "howToUse"] as const) {
         expect(copy[field], `${product.slug}.${field}`).toBe(
           source[field]
@@ -78,6 +86,24 @@ describe("Romanian product copy review", () => {
         }
       }
     }
+  });
+
+  it("publishes Romanian copy of owner-added local products only with current approval evidence", () => {
+    const local = Object.entries(translations).filter(([, record]) => isLocalProduct(record));
+    expect(local.map(([slug]) => slug)).toContain("faya-deodorant");
+    for (const [slug, translation] of local) {
+      const source = sources.find((item) => item.slug === slug)!;
+      const copy = publicTranslations[slug as keyof typeof publicTranslations] as Record<string, unknown>;
+      if (hasCurrentTranslationApproval(source, translation, review)) {
+        expect(copy.longDescription, slug).toBe(translation.longDescription);
+      } else {
+        expect(copy.longDescription, slug).toBeNull();
+        expect(copy.sourceBlocks, slug).toBeUndefined();
+      }
+    }
+    const faya = sources.find((item) => item.slug === "faya-deodorant")!;
+    const edited = { ...translations["faya-deodorant" as keyof typeof translations], longDescription: "Text modificat" };
+    expect(hasCurrentTranslationApproval(faya, edited, review)).toBe(false);
   });
 
   it("keeps a pending Romanian legal claim identifiable independently of source reproduction", async () => {

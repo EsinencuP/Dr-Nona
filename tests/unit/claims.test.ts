@@ -65,7 +65,7 @@ describe("regulated claims publication guard", () => {
       expect(record).toBeDefined();
       const source = romanian ? undefined : sourceProducts.find(item => item.slug === slug);
       if (source) expect(record?.[claim.field as keyof typeof record]).toBe(source[claim.field as keyof typeof source]);
-      expect(record?.sourceCopy.method).toBe("verbatim-md-no-emoji");
+      expect((record as { sourceCopy?: { method: string } } | undefined)?.sourceCopy?.method).toBe("verbatim-md-no-emoji");
     }
   });
 

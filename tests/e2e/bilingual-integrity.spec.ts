@@ -4,9 +4,9 @@ import { readFileSync } from "node:fs";
 const manifest = JSON.parse(readFileSync(new URL("../../src/data/seo-manifest.json", import.meta.url), "utf8")) as { routes: Array<{ path: string; kind: string; locale?: string }> };
 const productRoutes = manifest.routes.filter(route => route.path.startsWith("/ro/product/"));
 
-test("all 50 RO products keep localized controls, metadata and quarantine", async ({ page }) => {
+test("all 51 RO products keep localized controls, metadata and quarantine", async ({ page }) => {
   test.setTimeout(120_000);
-  expect(productRoutes).toHaveLength(50);
+  expect(productRoutes).toHaveLength(51);
   for (const route of productRoutes) {
     await page.goto(route.path);
     await expect(page.locator("html")).toHaveAttribute("lang", "ro");

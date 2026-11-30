@@ -260,6 +260,10 @@ async function responsiveHealth(
           const first = exposedActions[firstIndex];
           const second = exposedActions[secondIndex];
           if (first.contains(second) || second.contains(first)) continue;
+          // The mobile order bar is viewport-anchored: page content scrolls beneath it by design.
+          // Its own placement is covered by mobile-contact-action.spec.ts.
+          const anchoredBar = ".mobile-contact-action__bar";
+          if (Boolean(first.closest(anchoredBar)) !== Boolean(second.closest(anchoredBar))) continue;
           const firstBounds = first.getBoundingClientRect();
           const secondBounds = second.getBoundingClientRect();
           const overlapWidth = Math.min(firstBounds.right, secondBounds.right) -
@@ -351,7 +355,7 @@ async function runViewportContract(
     page.getByRole("searchbox", { name: "Поиск по названию" })
   ).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Все категории" })).toBeVisible();
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
   await page.evaluate(() => {
     document.documentElement.lang = "ro";
     const title = document.querySelector(".catalog-page h1");
@@ -493,7 +497,7 @@ test.describe("catalogue visual baselines", () => {
           .getByRole("button", { name: "Поиск и сортировка" })
           .click();
       }
-      await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50, {
+      await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51, {
         timeout: 15_000,
       });
       await page

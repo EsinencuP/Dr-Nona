@@ -62,7 +62,7 @@ test("navigation works for desktop and mobile Chromium", async ({
   }
 
   await expect(page).toHaveURL(/\/products$/);
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
 });
 
 test("keyboard navigation reaches the skip link and main content", async ({
@@ -126,7 +126,7 @@ test("Romanian contact route localizes the form and keeps the selected language"
   await expect(page.locator("html")).toHaveAttribute("lang", "ro");
 });
 
-test("certificates page shows local document availability without an outbound archive", async ({
+test("certificates page keeps Moldova documents local and labels the manufacturer archive as foreign", async ({
   page,
 }) => {
   await page.goto("/certificates");
@@ -140,8 +140,13 @@ test("certificates page shows local document availability without an outbound ar
   await expect(page.getByText("Israel")).toHaveCount(0);
   await expect(page.getByText("Ukraine")).toHaveCount(0);
   await expect(page.getByText(/провер/i)).toHaveCount(0);
-  await expect(
-    page.getByRole("link", { name: /Открыть международный архив/i })
-  ).toHaveCount(0);
+  // D-072: foreign documents are only linked, with an explicit non-Moldova disclaimer.
+  const archive = page.getByRole("complementary", { name: "Международные документы производителя" });
+  await expect(archive).toContainText("не подтверждают регистрацию продукции в Республике Молдова");
+  await expect(archive.getByRole("link", { name: "Открыть архив drnona.com" })).toHaveAttribute(
+    "href",
+    "https://drnona.com/certificates"
+  );
+  await expect(archive.getByRole("link")).toHaveAttribute("rel", "noopener noreferrer");
   await expect(page.getByText("Документы для Молдовы пока не опубликованы.")).toHaveCount(0);
 });

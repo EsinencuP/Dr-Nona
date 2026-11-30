@@ -5,7 +5,7 @@ import englishProducts from "../../src/data/products.json" with { type: "json" }
 import { join } from "node:path";
 
 
-test("all 50 Romanian PDPs publish complete copy, localized SEO and resilient geometry", async ({ page }, testInfo) => {
+test("all 51 Romanian PDPs publish complete copy, localized SEO and resilient geometry", async ({ page }, testInfo) => {
   test.setTimeout(240_000);
   const mobile = testInfo.project.name === "chromium-mobile";
   await page.setViewportSize({ width: mobile ? 320 : 1440, height: mobile ? 800 : 900 });

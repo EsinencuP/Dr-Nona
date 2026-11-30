@@ -4303,5 +4303,60 @@
       "sourceUrl": "https://www.drnona.md/parfume_faya",
       "textHash": "04841415c309e9baadc7aa874beb800c351220f0fc67cd36a6bcfe1fcdb6b6e4"
     }
+  },
+  {
+    "slug": "faya-deodorant",
+    "officialName": "Deodorant ( FAYA )",
+    "shortDescription": "Свежесть и защита на весь день с дезодорантами Dr. Nona",
+    "longDescription": "Свежесть и защита на весь день с дезодорантами Dr. Nona\n\nFaya Deodorant — тёплый и глубокий аромат линии FAYA. Защищает от неприятного запаха и пота до 24 часов, оставляя кожу сухой и свежей.\n\nАроматические масла в составе сочетаются с естественным запахом кожи и создают индивидуальное звучание аромата.\n\nДезодорант содержит Halo Complex и соль Мёртвого моря, а также масло жожоба и масло семян шиповника.\n\nВыбирайте свой аромат свежести и уверенности каждый день вместе с Dr. Nona.",
+    "ingredients": null,
+    "howToUse": null,
+    "sku": "",
+    "category": "Гигиена",
+    "publicationStatus": "published",
+    "editorialStatus": "ready",
+    "image": "/products/catalog-normalized/faya-deodorant.png",
+    "catalogScale": 1,
+    "imageAlt": "Deodorant ( FAYA ) — изображение продукта на белом фоне",
+    "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+    "officialSourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+    "releasedAt": null,
+    "sourceLastmod": "2026-11-30T00:00:00+00:00",
+    "officialOrder": 51,
+    "popularityRank": 51,
+    "relatedSlugs": [
+      "lady-deodorant",
+      "kiwi-deodorant",
+      "lord-deodorant",
+      "parfum-faya"
+    ],
+    "sourceBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Свежесть и защита на весь день с дезодорантами Dr. Nona"
+      },
+      {
+        "type": "paragraph",
+        "text": "Faya Deodorant — тёплый и глубокий аромат линии FAYA. Защищает от неприятного запаха и пота до 24 часов, оставляя кожу сухой и свежей."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ароматические масла в составе сочетаются с естественным запахом кожи и создают индивидуальное звучание аромата."
+      },
+      {
+        "type": "paragraph",
+        "text": "Дезодорант содержит Halo Complex и соль Мёртвого моря, а также масло жожоба и масло семян шиповника."
+      },
+      {
+        "type": "paragraph",
+        "text": "Выбирайте свой аромат свежести и уверенности каждый день вместе с Dr. Nona."
+      }
+    ],
+    "localSource": {
+      "method": "owner-authored-from-official-source",
+      "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+      "authoredAt": "2026-11-30",
+      "note": "Owner-requested product absent from drnona.md; copy written from the official Dr. Nona EU shop listing without health claims."
+    }
   }
 ]

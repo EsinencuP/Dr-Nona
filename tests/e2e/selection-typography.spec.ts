@@ -23,17 +23,17 @@ for (const locale of ["ru", "ro"]) {
   test(`${locale}: all selected product identities remain readable across widths and text spacing`, async ({ page }) => {
     test.setTimeout(60_000);
     await page.goto(`/${locale}/products`);
-    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
     const products = await page.locator(".catalog-grid .product-card h2 a").evaluateAll((links) =>
       links.map((link) => ({
         slug: new URL((link as HTMLAnchorElement).href).pathname.split("/").pop(),
         name: link.textContent,
       }))
     );
-    expect(products).toHaveLength(50);
+    expect(products).toHaveLength(51);
     await page.evaluate((slugs) => localStorage.setItem("drnona-selection", JSON.stringify(slugs)), products.map((product) => product.slug));
     await page.goto(`/${locale}/selection`);
-    await expect(page.locator(".selection-list article")).toHaveCount(50);
+    await expect(page.locator(".selection-list article")).toHaveCount(51);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.locator(".selection-list h2").allTextContents()).toEqual(products.map((product) => product.name));
 

@@ -13,7 +13,7 @@ for (const locale of ["ru", "ro"] as const) {
         body: JSON.stringify(attempt === 1 ? { ok: false, code: "DELIVERY_FAILED" } : { ok: true, accepted: attempt === 3, requestId: "order-flow", delivery: { telegram: attempt === 2 ? "pending" : "sent" } }) });
     });
     await page.goto(`/${locale}/products`);
-    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
     const cards = page.locator(".catalog-grid .product-card");
     await cards.nth(0).locator(".save-button").click();
     await expect(page.locator(".toast")).toContainText(ro ? "Produsul a fost adăugat în selecție" : "Продукт добавлен в подборку");

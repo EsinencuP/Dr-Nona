@@ -1,0 +1,51 @@
+# Dr. Nona catalogue on a VPS: Caddy (TLS for www.drnona.md) -> catalogue (static + /api proxy).
+# The CRM stays on Vercel with its database in Neon; the catalogue proxy calls it over HTTPS.
+# Run from this directory: docker compose up -d --build
+# Variables come from ./.env (copy .env.example); secrets stay in ${ENV_DIR}/*.env outside Git.
+name: drnona
+
+# Bounded server logs (they contain client IP addresses): at most 3 x 10 MB per service.
+x-logging: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  caddy:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    logging: *bounded-logs
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    env_file: ${ENV_DIR:?set ENV_DIR in .env}/caddy.env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/etc/caddy/snippets:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      catalog:
+        condition: service_healthy
+
+  catalog:
+    build:
+      context: ../..
+      dockerfile: deploy/vps/catalog.Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:?set SITE_URL in .env}
+        VITE_CRM_URL: ${VITE_CRM_URL:-}
+    image: drnona-catalog:latest
+    restart: unless-stopped
+    logging: *bounded-logs
+    env_file: ${ENV_DIR}/catalog.env
+    environment:
+      SITE_URL: ${SITE_URL}
+    expose:
+      - "4173"
+
+volumes:
+  caddy_data:
+  caddy_config:

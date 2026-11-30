@@ -1,0 +1,5 @@
+# Closed preview: password-protected and never indexed.
+header X-Robots-Tag "noindex, nofollow"
+basic_auth {
+	{$CATALOG_PREVIEW_USER} {$CATALOG_PREVIEW_PASSWORD_HASH}
+}

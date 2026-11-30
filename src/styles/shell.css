@@ -26,13 +26,6 @@
   padding-bottom: 42px;
 }
 
-.footer-brand p {
-  max-width: 350px;
-  margin: 18px 0 0;
-  color: var(--lord-muted);
-  font-size: var(--type-body-sm);
-}
-
 .footer-grid > div:not(.footer-brand) {
   display: flex;
   flex-direction: column;

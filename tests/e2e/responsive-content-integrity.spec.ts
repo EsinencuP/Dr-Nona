@@ -107,10 +107,10 @@ for (const locale of ["ru", "ro"] as const) {
     }
   });
 
-  test(`${locale}: all 50 PDPs keep identity, media and action separate across the matrix`, async ({ page }) => {
+  test(`${locale}: all 51 PDPs keep identity, media and action separate across the matrix`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    expect(products).toHaveLength(50);
+    expect(products).toHaveLength(51);
     for (const product of products) {
       await page.goto(`/${locale}/product/${product.slug}`);
       await expect(page.locator(".product-select-button")).toBeVisible();

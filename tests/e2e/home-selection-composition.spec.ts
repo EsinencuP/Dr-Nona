@@ -73,7 +73,7 @@ test("home and selection keep the approved composition at priority widths", asyn
     await expect(page.locator("main a[href^='/product/']")).toHaveCount(0);
     await page.getByRole("link", { name: "Весь каталог", exact: true }).click();
     await expect(page).toHaveURL(/\/products$/);
-    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
 
     await page.evaluate(() => {
       localStorage.setItem(

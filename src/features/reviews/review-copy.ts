@@ -8,8 +8,8 @@ export const reviewCopy = {
     name: "Ваше имя",
     body: "Ваш отзыв",
     product: "О чём отзыв",
-    general: "Общий отзыв о Dr. Nona",
-    submit: "Отправить на проверку",
+    general: "Отзыв о Dr. Nona",
+    submit: "Оставить отзыв",
     sending: "Отправляем…",
     accepted:
       "Спасибо! Отзыв отправлен на проверку. Он появится на сайте после одобрения администратором.",
@@ -35,8 +35,8 @@ export const reviewCopy = {
     name: "Numele tău",
     body: "Recenzia ta",
     product: "Subiectul recenziei",
-    general: "Recenzie generală despre Dr. Nona",
-    submit: "Trimite spre verificare",
+    general: "Recenzie despre Dr. Nona",
+    submit: "Lasă o recenzie",
     sending: "Se trimite…",
     accepted:
       "Mulțumim! Recenzia a fost trimisă spre verificare. Va apărea pe site după aprobarea administratorului.",

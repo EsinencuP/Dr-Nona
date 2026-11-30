@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }, testInfo) => {
   await page.goto("/products");
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50, {
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51, {
     timeout: 15_000,
   });
   if (testInfo.project.name === "chromium-mobile") {
@@ -50,22 +50,22 @@ test("an unknown query shows a recoverable empty state", async ({ page }) => {
     })
   ).toBeVisible();
   await page.getByRole("button", { name: "Сбросить фильтры" }).last().click();
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
 });
 
 test("RU and RO keep the catalogue free of editorial labels and temporary explanations", async ({ page }) => {
   for (const path of ["/products", "/ro/products"]) {
     await page.goto(path);
-    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+    await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
     await expect(page.locator(".page-intro .eyebrow, .page-intro > p, .catalog-popularity-note")).toHaveCount(0);
-    await expect(page.locator(".catalog-grid .product-card__volume")).toHaveCount(28);
-    await expect(page.locator(".catalog-status")).toContainText("50");
+    await expect(page.locator(".catalog-grid .product-card__volume")).toHaveCount(51);
+    await expect(page.locator(".catalog-status")).toContainText("51");
   }
 });
 
 test("Romanian diacritics and a bounded product-name typo remain searchable", async ({ page }, testInfo) => {
   await page.goto("/ro/products");
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
   if (testInfo.project.name === "chromium-mobile") {
     await page.getByRole("button", { name: "Căutare și sortare" }).click();
   }
@@ -117,7 +117,7 @@ test("catalog actions align within each row without equalizing unrelated rows", 
       })
     );
 
-  expect(cardLayouts).toHaveLength(50);
+  expect(cardLayouts).toHaveLength(51);
   const rows = new Map<number, typeof cardLayouts>();
   for (const card of cardLayouts) rows.set(card.row, [...(rows.get(card.row) ?? []), card]);
   for (const row of rows.values()) {
@@ -131,11 +131,11 @@ test("every catalogue card uses a loaded normalized product image", async ({
   page,
 }) => {
   const images = page.locator(".catalog-grid .product-card__image");
-  await expect(images).toHaveCount(50);
+  await expect(images).toHaveCount(51);
   const sources = await images.evaluateAll((items) =>
     items.map((item) => item.getAttribute("src"))
   );
-  expect(sources).toHaveLength(50);
+  expect(sources).toHaveLength(51);
   expect(
     sources.every((source) =>
       /^\/products\/catalog-normalized\/.+\.png$/.test(source ?? "")
@@ -173,7 +173,7 @@ test("every catalogue card uses a loaded normalized product image", async ({
       })
     );
 
-  expect(mediaFrames).toHaveLength(50);
+  expect(mediaFrames).toHaveLength(51);
   expect(
     mediaFrames.every(
       (frame) =>

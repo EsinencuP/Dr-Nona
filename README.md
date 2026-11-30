@@ -26,7 +26,11 @@ npm run dev
 
 Open `http://127.0.0.1:4173`. Run the separate CRM at `http://127.0.0.1:3001` so the local application proxy can forward form submissions.
 
-## Vercel deployment
+## VPS deployment
+
+The public catalogue `https://www.drnona.md` runs on a VPS with Docker Compose: Caddy terminates TLS and `server/vps/catalog-server.ts` serves the prerendered build and the same-origin `/api` proxy. The CRM stays on Vercel with its database in Neon. Build the server bundle with `npm run build:server` and follow [VPS deployment](docs/VPS_DEPLOYMENT.md).
+
+## Vercel deployment (legacy preview)
 
 The contact endpoint in `api/applications.ts` is a same-origin Vercel proxy.
 Set `CRM_APPLICATIONS_API_URL` to the deployed Dr-Nona-CRM
@@ -92,6 +96,7 @@ the proxy otherwise derives `/api/reviews` from `CRM_APPLICATIONS_API_URL`.
 - [Responsive QA](docs/RESPONSIVE_QA.md)
 - [Security headers](docs/SECURITY_HEADERS.md)
 - [Contact delivery](docs/CONTACT_DELIVERY.md)
+- [VPS deployment](docs/VPS_DEPLOYMENT.md)
 - [Current QA report](docs/QA_REPORT.md)
 - [Active decisions](docs/DECISIONS.md)
 - [Repository dependency map](.graphly/project-graph.json)

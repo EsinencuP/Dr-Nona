@@ -1,0 +1,21 @@
+# Canonical host: PUBLIC_HOST (www.drnona.md). APEX_HOST (drnona.md) redirects to it.
+# DNS: A records for both names must point to the VPS before the first start,
+# otherwise Let's Encrypt cannot issue the certificates.
+
+# Uncomment once the certificate contact e-mail is known (expiry and incident notices):
+# {
+# 	email admin@example.com
+# }
+
+{$APEX_HOST} {
+	redir https://{$PUBLIC_HOST}{uri} permanent
+}
+
+{$PUBLIC_HOST} {
+	encode zstd gzip
+	# CATALOG_ACCESS=preview keeps the site behind a password and out of search engines
+	# until P0 blockers close; switch to "public" only with the release approval.
+	import /etc/caddy/snippets/access-{$CATALOG_ACCESS:preview}.caddy
+	reverse_proxy catalog:4173
+	log
+}

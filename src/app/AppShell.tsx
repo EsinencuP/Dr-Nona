@@ -225,8 +225,6 @@ function Footer() {
   const { locale, t } = useLocale();
   const copy = locale === "ro"
     ? {
-        description:
-          "Catalogul produselor Dr. Nona și istoria formulei Halo Complex™ pentru publicul din Moldova.",
         sections: "Secțiuni",
         information: "Informații",
         contacts: "Contacte",
@@ -241,8 +239,6 @@ function Footer() {
         accessibility: "Accesibilitate",
       }
     : {
-        description:
-          "Каталог продукции Dr. Nona и история формулы Halo Complex™ для аудитории Молдовы.",
         sections: "Разделы",
         information: "Информация",
         contacts: "Контакты",
@@ -262,7 +258,6 @@ function Footer() {
       <div className="footer-grid">
         <div className="footer-brand">
           <BrandMark inverted />
-          <p>{copy.description}</p>
         </div>
         <div>
           <p className="footer-title">{copy.sections}</p>

@@ -31,7 +31,9 @@ test("reviews navigation, SKU selection, failed retry and moderation acknowledge
     .click();
   await expect(page.getByRole("heading", { name: "Отзывы", exact: true })).toBeVisible();
   await expect(page.locator(".reviews-header p")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Оставить отзыв", exact: true })).toHaveCount(0);
   await expect(page.locator("#review-filter-product")).toHaveCount(0);
+  await expect(page.locator('#review-product option[value=""]')).toHaveText("Отзыв о Dr. Nona");
   await expect(page.locator("#review-product option").filter({ hasText: "SKU" })).toHaveCount(0);
   await expect(page.locator('#review-product option[value="lord-deodorant"]')).toHaveText("Deodorant ( LORD )");
   await expect(page.getByText(/Пока нет опубликованных отзывов/)).toBeVisible();
@@ -41,10 +43,10 @@ test("reviews navigation, SKU selection, failed retry and moderation acknowledge
     .getByLabel("Ваш отзыв", { exact: true })
     .fill("Тестовый отзыв для проверки формы, не для публикации.");
   await page.getByRole("checkbox", { name: /Я согласен/ }).check();
-  await page.getByRole("button", { name: "Отправить на проверку" }).click();
+  await page.getByRole("button", { name: "Оставить отзыв" }).click();
   await expect(page.getByRole("alert")).toContainText("Не удалось отправить");
   await expect(page.getByLabel("Ваш отзыв", { exact: true })).toHaveValue(/Тестовый отзыв/);
-  await page.getByRole("button", { name: "Отправить на проверку" }).click();
+  await page.getByRole("button", { name: "Оставить отзыв" }).click();
   await expect(page.locator("#write-review").getByRole("status")).toContainText(
     "Отзыв отправлен на проверку",
   );
@@ -63,7 +65,9 @@ test("Romanian form accepts general reviews and shows honest load failures", asy
   await page.goto("/ro/reviews");
   await expect(page.getByRole("heading", { name: "Recenzii", exact: true })).toBeVisible();
   await expect(page.locator(".reviews-header p")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Lasă o recenzie", exact: true })).toHaveCount(0);
   await expect(page.locator("#review-filter-product")).toHaveCount(0);
+  await expect(page.locator('#review-product option[value=""]')).toHaveText("Recenzie despre Dr. Nona");
   await expect(page.locator('#review-product option[value="lord-deodorant"]')).toHaveText("Deodorant ( LORD )");
   await expect(page.locator(".mobile-contact-action")).toHaveCount(0);
   await expect(page.getByRole("alert")).toContainText("Recenziile nu au putut fi încărcate");
@@ -72,7 +76,7 @@ test("Romanian form accepts general reviews and shows honest load failures", asy
     .getByLabel("Recenzia ta", { exact: true })
     .fill("Recenzie pentru verificarea formularului, nu pentru publicare.");
   await page.getByRole("checkbox", { name: /Sunt de acord/ }).check();
-  await page.getByRole("button", { name: "Trimite spre verificare" }).click();
+  await page.getByRole("button", { name: "Lasă o recenzie" }).click();
   await expect(page.locator("#write-review").getByRole("status")).toContainText(
     "trimisă spre verificare",
   );

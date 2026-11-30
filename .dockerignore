@@ -1,0 +1,16 @@
+# .git stays in the context: the build provenance report reads the commit.
+node_modules
+dist
+dist-server
+coverage
+playwright-report
+test-results
+artifacts
+graphify-out
+reports
+exports
+.env
+.env.*
+!.env.example
+.vercel
+*.log

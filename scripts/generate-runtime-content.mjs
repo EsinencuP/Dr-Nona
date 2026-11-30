@@ -1,4 +1,4 @@
-import { hasVerbatimMoldovaCopy } from "../src/product-copy-policy.mjs";
+import { hasVerbatimMoldovaCopy, isLocalProduct } from "../src/product-copy-policy.mjs";
 import { createHash } from "node:crypto";
 import { writeGeneratedFile } from "./write-generated-file.mjs";
 import { isRetiredEditorialPath } from "../src/editorial-policy.mjs";
@@ -72,6 +72,14 @@ function fieldIsPublishable(contentId, field) {
 }
 
 for (const product of [...products, ...Object.values(romanianProducts)]) {
+  // Owner-added local products (D-074) keep paragraph blocks for rendering but carry no
+  // verbatim evidence, so their fields still pass through the claims and review gates.
+  if (isLocalProduct(product)) {
+    if (product.sourceCopy || product.sourceBlocks?.map((block) => block.text).join("\n\n") !== product.longDescription) {
+      throw new Error(`Invalid local product blocks: ${product.sourceUrl}`);
+    }
+    continue;
+  }
   if ((product.sourceCopy || product.sourceBlocks) && (!hasVerbatimMoldovaCopy(product) ||
       createHash("sha256").update(product.longDescription).digest("hex") !== product.sourceCopy.textHash)) {
     throw new Error(`Invalid verbatim source evidence: ${product.sourceUrl}`);
@@ -115,6 +123,11 @@ const publicRomanianProducts = Object.fromEntries(
     ];
   })
 );
+
+// Local products render their blocks only when the gated description itself is public.
+for (const record of [...publicProducts, ...Object.values(publicRomanianProducts)]) {
+  if (isLocalProduct(record) && record.longDescription == null) delete record.sourceBlocks;
+}
 
 // Verbatim source reproduction is independent of claims/editorial review.
 // Legacy copy continues to use the claims/editorial quarantine.

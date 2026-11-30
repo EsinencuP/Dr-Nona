@@ -30,12 +30,12 @@ function candidate(overrides: Record<string, unknown> = {}): PopularityCandidate
 }
 
 describe("reviewed CRM popularity snapshot", () => {
-  test("ranks 50 published products by order occurrence, then official order", async () => {
+  test("ranks 51 published products by order occurrence, then official order", async () => {
     const snapshot = preparePopularitySnapshot(candidate(), products, now);
     expect(snapshot).not.toBeNull();
     if (!snapshot) throw new Error("Expected a complete popularity snapshot");
     validatePopularitySnapshot(snapshot, products);
-    expect(snapshot.orderedSlugs).toHaveLength(50);
+    expect(snapshot.orderedSlugs).toHaveLength(51);
     expect(snapshot.orderedSlugs.slice(0, 3)).toEqual([products[1].slug, products[0].slug, products[2].slug]);
     const { products: publicProducts } = await loadProductData("ru");
     const scores = new Map<string, number>(snapshot.orderedSlugs.map((slug, index) => [slug, index]));

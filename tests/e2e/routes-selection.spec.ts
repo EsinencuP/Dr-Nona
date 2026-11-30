@@ -36,7 +36,7 @@ test("valid and invalid product deep links resolve correctly", async ({ page }) 
 test("every catalog category exposes product identity without outbound sources", async ({ page }) => {
   await page.goto("/products");
   const catalogLinks = page.locator(".catalog-grid .product-card :is(h2, h3) a");
-  await expect(catalogLinks).toHaveCount(50);
+  await expect(catalogLinks).toHaveCount(51);
   const categorySamples = [
     "/product/solaris-body-lotion",
     "/product/gonseen",
@@ -83,7 +83,7 @@ test("selection persists after refresh and removal updates storage", async ({
   page,
 }) => {
   await page.goto("/products");
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50, {
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51, {
     timeout: 15_000,
   });
   const firstCard = page.locator(".product-card").first();
@@ -122,7 +122,7 @@ test("selection count synchronizes between open tabs", async ({ context }) => {
   const firstTab = await context.newPage();
   const secondTab = await context.newPage();
   await Promise.all([firstTab.goto("/products"), secondTab.goto("/products")]);
-  await expect(firstTab.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(firstTab.locator(".catalog-grid .product-card")).toHaveCount(51);
   await expect(secondTab.getByRole("link", { name: "Оформить заказ: 0" })).toBeVisible();
 
   await firstTab
@@ -146,7 +146,7 @@ test("unknown deep links render the site 404", async ({ page }) => {
   const refreshed = await page.reload();
   expect(refreshed?.status()).toBe(404);
   await page.locator(".not-found__actions").getByRole("link", { name: "В каталог", exact: true }).click();
-  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(50);
+  await expect(page.locator(".catalog-grid .product-card")).toHaveCount(51);
   await page.goto("/definitely-not-a-route");
   await page.locator(".not-found__actions").getByRole("link", { name: "На главную", exact: true }).click();
   await expect(page.locator(".home-hero h1")).toBeVisible();

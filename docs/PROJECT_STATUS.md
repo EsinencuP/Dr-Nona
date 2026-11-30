@@ -20,8 +20,8 @@ Local UI update: 2026-10-15. The owner's annotations retire Blog/News, external 
 | Environment | Windows, Node 22.23.1, npm 10.9.8, Chromium desktop/mobile |
 | Release verdict | `release-blocked` |
 | UI language | Complete RU/RO route pairs for catalogue, products, company chapters and Halo Complex; editorial remains in its original language |
-| Source products | 50 |
-| Published products | 50 |
+| Source products | 51 |
+| Published products | 51 |
 | Draft products | 0 |
 | Official content records | 137 |
 | Claims | 435 total: 0 approved, 435 pending, 0 rejected after the 2026-10-05 product-copy import and the Russian therapeutic-language detector correction. On 2026-09-10, 105 superseded RO claim candidates were archived when owner-authorized factual adaptations replaced their text; no legal approval was granted. |

@@ -9,7 +9,7 @@ describe("generated public product projections", () => {
   for (const locale of ["ru", "ro"] as const) {
     it(`${locale}: all PDPs preserve public copy, quarantine and recommendation order`, async () => {
       const catalog = await loadProductData(locale);
-      expect(catalog.products).toHaveLength(50);
+      expect(catalog.products).toHaveLength(51);
       for (const product of catalog.products) {
         const sourcePackage = packages.products[product.slug as keyof typeof packages.products];
         expect(product.packageSize, product.slug).toEqual(sourcePackage.packageSize);

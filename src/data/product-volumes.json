@@ -502,6 +502,16 @@
       "sourceText": "100 ML",
       "sourceUrl": "https://www.drnona.md/parfumes",
       "productSourceUrl": "https://www.drnona.md/parfume_faya"
+    },
+    "faya-deodorant": {
+      "officialName": "Deodorant ( FAYA )",
+      "packageSize": {
+        "quantity": 95,
+        "unit": "ml"
+      },
+      "sourceText": "95 ml",
+      "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+      "productSourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml"
     }
   }
 }

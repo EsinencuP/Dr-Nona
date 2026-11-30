@@ -38,6 +38,7 @@ export const productImagePresentation: Record<string, readonly [scale: number, o
   "lady-deodorant": [1.12, 1],
   "kiwi-deodorant": [1.08, 0],
   "lord-deodorant": [1.05, 0],
+  "faya-deodorant": [1.05, 0],
   "face-soap": [1.08, 0],
   "halo-pure-unisex-deodorant-stick": [1.05, 0],
   "halo-shenseen-toothpaste": [1.03, -4],
