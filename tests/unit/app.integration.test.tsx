@@ -112,12 +112,11 @@ describe("Dr. Nona application", () => {
     ).toBeInTheDocument();
   });
 
-  test("exposes the temporary CRM entry from the e-catalog header", async () => {
-    renderApp("/");
+  test.each(["/", "/ro"])("keeps CRM out of the e-catalog header on %s", async (path) => {
+    renderApp(path);
 
-    expect(
-      await screen.findByRole("link", { name: "Открыть внутреннюю CRM" })
-    ).toHaveAttribute("href", "http://127.0.0.1:3001/dashboard");
+    const header = await screen.findByRole("banner");
+    expect(within(header).queryByRole("link", { name: /crm/i })).not.toBeInTheDocument();
   });
 
   test("serves responsive AVIF and WebP product images with a PNG fallback", async () => {
