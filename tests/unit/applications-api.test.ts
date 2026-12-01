@@ -33,6 +33,25 @@ function request(
 }
 
 describe("POST /api/applications proxy", () => {
+  test("adds the server credential only for the protected Vercel endpoint", async () => {
+    const upstream = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ ok: true }));
+    for (const host of ["crm-preview.vercel.app", "crm.example"]) {
+      const handler = createApplicationsProxy({
+        endpoint: () => `https://${host}/api/applications`,
+        proxySecret: () => proxySecret,
+        protectionSecret: () => "server-only",
+        fetch: upstream,
+      });
+      await handler(request(applicationBody, {
+        headers: { "x-vercel-protection-bypass": "client-value" },
+      }));
+    }
+    const protectedOptions = upstream.mock.calls[0][1];
+    expect(new Headers(protectedOptions?.headers).get("x-vercel-protection-bypass")).toBe("server-only");
+    expect(protectedOptions?.redirect).toBe("error");
+    expect(new Headers(upstream.mock.calls[1][1]?.headers).get("x-vercel-protection-bypass")).toBeNull();
+  });
+
   test("forwards only the application contract to the configured CRM endpoint", async () => {
     let forwarded:
       | {

@@ -2,7 +2,7 @@
 
 No. Technical quality gates pass locally, but production approval remains blocked by the items below.
 
-Last verified: 2026-11-30 against base commit `ebd6eb9f6c36` and the current cleanup worktree.
+Last verified: 2026-12-01 against base commit `ebd6eb9f6c36` and the current cleanup worktree.
 
 This file is generated from `docs/release-status.json`. Run `npm run release:status:generate` after changing the machine-readable status.
 
@@ -11,10 +11,10 @@ This file is generated from `docs/release-status.json`. Run `npm run release:sta
 | Field | Value |
 |---|---|
 | Verdict | `release-blocked` |
-| Label | Catalogue VPS runtime for www.drnona.md prepared; CRM stays on Vercel with Neon; legal, content and editorial approvals remain; production blocked |
+| Label | Catalogue and CRM target separate Vercel projects; CRM uses Neon Postgres; legal, content and editorial approvals remain; production blocked |
 | Branch | `content/product-descriptions` |
 | Base commit | `ebd6eb9f6c36` |
-| Environment | Windows local QA (Node 24.21.0 locally; catalogue image pins Node 22.23.1), Chromium desktop/mobile; target: catalogue on a VPS (Docker Compose, Caddy) at https://www.drnona.md, CRM on Vercel with Neon Postgres |
+| Environment | Windows local QA and Chromium desktop/mobile; target: separate Vercel projects for the catalogue at https://www.drnona.md and the internal CRM, with a clean Neon Postgres database for CRM |
 
 ## Current dataset
 
@@ -33,7 +33,7 @@ This file is generated from `docs/release-status.json`. Run `npm run release:sta
 
 | ID | Priority | Owner | Summary |
 |---|---|---|---|
-| `P0-CONTACT` | P0 | product | Telegram delivery, the application rate guard and the VPS catalogue runtime are prepared, but privacy approval, the production CRM deployment with the accepted-receipt contract and on-server order verification are open. |
+| `P0-CONTACT` | P0 | product | Telegram delivery and the application rate guard are implemented. Privacy approval, the CRM deployment with the accepted-receipt contract and live order verification remain open. |
 | `P0-LEGAL` | P0 | legal | Moldova legal review has not approved any regulated product claim. |
 | `P1-CI-PROTECTION` | P1 | engineering | The main-quality-gates ruleset requires the quality-gates check and blocks force pushes on main; a failing pull request has not yet demonstrated the block. |
 | `P1-SEO-ORIGIN` | P1 | engineering | The production origin is approved as https://www.drnona.md; deployment and live search-engine validation are pending. |
@@ -56,11 +56,11 @@ This file is generated from `docs/release-status.json`. Run `npm run release:sta
 ### `P1-CI-PROTECTION`
 
 - Verify on a pull request that a failing quality-gates check blocks merge.
-- Deploy to the VPS only from a commit whose quality gates and release:check passed.
+- Publish the production Vercel catalogue only from a commit whose quality gates and release:check passed.
 
 ### `P1-SEO-ORIGIN`
 
-- Point www.drnona.md and drnona.md DNS to the VPS and build with SITE_URL=https://www.drnona.md.
+- After release approval, point www.drnona.md and drnona.md DNS to the catalogue Vercel project and build with SITE_URL=https://www.drnona.md.
 - Deploy prerendered canonical routes, sitemap and robots policy with CATALOG_ACCESS=public.
 - Pass live URL inspection and structured-data validation without critical errors; product rich results are not expected (D-071).
 

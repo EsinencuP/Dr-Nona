@@ -22,10 +22,12 @@ Copy `.env.example` to `.env.local` and provide:
 
 ```dotenv
 CRM_APPLICATIONS_API_URL=http://127.0.0.1:3001/api/applications
-VITE_CRM_URL=http://127.0.0.1:3001/dashboard
+CONTACT_PROXY_SHARED_SECRET=
 ```
 
-For Vercel, `CRM_APPLICATIONS_API_URL` must be a server-only variable. It must not use the `VITE_` prefix. `VITE_CRM_URL` is intentionally public because it is the destination of the temporary CRM link.
+Set these variables only on the server. The CRM project uses the same `CONTACT_PROXY_SHARED_SECRET` to verify signed requests. Staff open the protected CRM deployment from its own Vercel project.
+
+For a protected CRM Preview on `vercel.app`, store the CRM project's Vercel Protection Bypass for Automation credential in the catalogue Preview as `CRM_VERCEL_PROTECTION_BYPASS_SECRET`. The application and review proxies send it in a server-side header. Keep Preview pointed at a separate Neon branch.
 
 ## CRM environment
 
@@ -33,7 +35,9 @@ Telegram credentials, the database URL, CRM credentials and the allowlist of pub
 
 ```text
 DATABASE_URL
+DATABASE_URL_UNPOOLED
 CONTACT_ALLOWED_ORIGINS
+CONTACT_PROXY_SHARED_SECRET
 TELEGRAM_BOT_TOKEN
 TELEGRAM_CHAT_ID
 TELEGRAM_WEBHOOK_SECRET

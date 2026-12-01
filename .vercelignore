@@ -2,8 +2,12 @@
 .env.*
 !.env.example
 .vercel
+.codex
+artifacts
+graphify-out
 node_modules
 dist
+dist-server
 coverage
 playwright-report
 test-results

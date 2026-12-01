@@ -3,6 +3,21 @@ import { createReviewsProxy } from "../../api/reviews";
 import { createApplicationProxySignature } from "../../api/application-proxy-signature";
 
 describe("reviews proxy", () => {
+  test("authenticates to a protected Vercel deployment without using the URL", async () => {
+    const upstream = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ ok: true }));
+    const handler = createReviewsProxy({
+      endpoint: () => "https://crm-preview.vercel.app/api/applications",
+      secret: () => "test",
+      protectionSecret: () => "server-only",
+      fetch: upstream,
+    });
+    await handler(new Request("https://catalog.example/api/reviews?page=1"));
+    const [url, options] = upstream.mock.calls[0];
+    expect(String(url)).toBe("https://crm-preview.vercel.app/api/reviews?page=1");
+    expect(new Headers(options?.headers).get("x-vercel-protection-bypass")).toBe("server-only");
+    expect(options?.redirect).toBe("error");
+  });
+
   test("fails closed without configuration", async () => {
     const handler = createReviewsProxy({ endpoint: () => "", secret: () => "" });
     expect((await handler(new Request("https://catalog.example/api/reviews"))).status).toBe(503);

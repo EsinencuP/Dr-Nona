@@ -26,19 +26,19 @@ npm run dev
 
 Open `http://127.0.0.1:4173`. Run the separate CRM at `http://127.0.0.1:3001` so the local application proxy can forward form submissions.
 
-## VPS deployment
+## Vercel deployment
 
-The public catalogue `https://www.drnona.md` runs on a VPS with Docker Compose: Caddy terminates TLS and `server/vps/catalog-server.ts` serves the prerendered build and the same-origin `/api` proxy. The CRM stays on Vercel with its database in Neon. Build the server bundle with `npm run build:server` and follow [VPS deployment](docs/VPS_DEPLOYMENT.md).
+Deploy the catalogue and the [CRM](https://github.com/EsinencuP/Dr-Nona-CRM)
+as separate Vercel projects. Use protected deployments while release approvals
+are open. Set the catalogue's server-side `CRM_APPLICATIONS_API_URL` to the CRM's
+`/api/applications` endpoint and set `CONTACT_PROXY_SHARED_SECRET` in both
+projects. In the CRM, allow the catalogue origin in `CONTACT_ALLOWED_ORIGINS`.
+Staff open the CRM from the CRM project in Vercel.
 
-## Vercel deployment (legacy preview)
-
-The contact endpoint in `api/applications.ts` is a same-origin Vercel proxy.
-Set `CRM_APPLICATIONS_API_URL` to the deployed Dr-Nona-CRM
-`/api/applications` route and set `VITE_CRM_URL` to the internal CRM dashboard.
-Telegram and database credentials belong only to the
-[Dr-Nona-CRM repository](https://github.com/EsinencuP/Dr-Nona-CRM). See
-[contact delivery](docs/CONTACT_DELIVERY.md) for the complete deployment
-contract.
+Use an empty Neon database for the CRM and apply the checked-in Prisma
+migrations. Keep the pooled runtime URL, direct migration URL and Telegram
+credentials in the CRM project. See [contact delivery](docs/CONTACT_DELIVERY.md)
+for the deployment contract.
 
 The owner-authorized [reviews system](docs/REVIEWS_2026-10-21.md) adds public
 RU/RO reviews and anonymous submissions through `/api/reviews`, with moderation
