@@ -1,8 +1,10 @@
 import { createApplicationProxySignature } from "./application-proxy-signature.js";
+import { addCrmProtectionHeader } from "../server/crm-protection.js";
 
 type Dependencies = {
   endpoint?: () => string | undefined;
   secret?: () => string | undefined;
+  protectionSecret?: () => string | undefined;
   fetch?: typeof fetch;
   now?: () => number;
 };
@@ -53,10 +55,15 @@ export function createReviewsProxy(dependencies: Dependencies = {}) {
       });
       const key = request.headers.get("idempotency-key");
       if (key) headers.set("idempotency-key", key);
+      const protectedEndpoint = addCrmProtectionHeader(
+        headers, endpoint,
+        dependencies.protectionSecret?.() ?? process.env.CRM_VERCEL_PROTECTION_BYPASS_SECRET,
+      );
       const response = await (dependencies.fetch ?? fetch)(endpoint, {
         method: request.method,
         headers,
         ...(request.method === "POST" ? { body } : {}),
+        ...(protectedEndpoint ? { redirect: "error" } : {}),
         signal: AbortSignal.timeout(10_000),
       });
       return new Response(await response.arrayBuffer(), {

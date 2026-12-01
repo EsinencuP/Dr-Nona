@@ -78,7 +78,6 @@ export function PrivacyNotice() {
   };
   if (!visible) return null;
   return (
-    <>
     <section ref={notice} className="privacy-notice" aria-labelledby="privacy-notice-title" aria-describedby="privacy-notice-text">
       <div>
         <h2 id="privacy-notice-title">{copy.title}</h2>
@@ -93,7 +92,5 @@ export function PrivacyNotice() {
         {editing && choice !== "pending" && <button className="privacy-notice__close" type="button" onClick={close}>{copy.close}</button>}
       </div>
     </section>
-    <div className="privacy-notice-spacer" aria-hidden="true" />
-    </>
   );
 }

@@ -1,4 +1,5 @@
 import { createApplicationProxySignature } from "./application-proxy-signature.js";
+import { addCrmProtectionHeader } from "../server/crm-protection.js";
 import { validateApplicationInput } from "../shared/applications/application-schema.js";
 import products from "../src/data/products.json" with { type: "json" };
 
@@ -10,6 +11,7 @@ const PROXY_TIMEOUT_MS = 10_000;
 export type ApplicationsProxyDependencies = {
   endpoint?: () => string | undefined;
   proxySecret?: () => string | undefined;
+  protectionSecret?: () => string | undefined;
   fetch?: typeof fetch;
   now?: () => number;
 };
@@ -90,12 +92,17 @@ export function createApplicationsProxy(
     headers.set("x-dr-nona-proxy-timestamp", signed.timestamp);
     headers.set("x-dr-nona-client-key", signed.clientKey);
     headers.set("x-dr-nona-proxy-signature", signed.signature);
+    const protectedEndpoint = addCrmProtectionHeader(
+      headers, endpoint,
+      dependencies.protectionSecret?.() ?? process.env.CRM_VERCEL_PROTECTION_BYPASS_SECRET,
+    );
 
     try {
       const upstream = await (dependencies.fetch ?? fetch)(endpoint, {
         method: "POST",
         headers,
         body,
+        ...(protectedEndpoint ? { redirect: "error" } : {}),
         signal: AbortSignal.timeout(PROXY_TIMEOUT_MS),
       });
       const responseBody = await upstream.arrayBuffer();

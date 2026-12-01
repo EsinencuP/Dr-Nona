@@ -136,10 +136,6 @@
     display: none;
   }
 
-  .crm-entry-link {
-    display: none;
-  }
-
   .mobile-menu-button {
     display: grid;
   }
@@ -1207,7 +1203,6 @@
   .text-link:hover svg,
   .about-nav a:hover svg,
   .mobile-menu-button:active,
-  .crm-entry-link:active,
   .selection-link:active,
   .selection-list button:active,
   .application-mode button:active,

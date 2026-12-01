@@ -22,10 +22,10 @@ Copy `.env.example` to `.env.local` and provide:
 
 ```dotenv
 CRM_APPLICATIONS_API_URL=http://127.0.0.1:3001/api/applications
-VITE_CRM_URL=http://127.0.0.1:3001/dashboard
+CONTACT_PROXY_SHARED_SECRET=
 ```
 
-For Vercel, `CRM_APPLICATIONS_API_URL` must be a server-only variable. It must not use the `VITE_` prefix. `VITE_CRM_URL` is intentionally public because it is the destination of the temporary CRM link.
+On Vercel, set the endpoint and the shared HMAC secret as server-side variables. Set the same HMAC secret in the CRM. For a CRM endpoint protected by Vercel, set its automation credential in the catalogue as `CRM_VERCEL_PROTECTION_BYPASS_SECRET`. Both the application and review proxies send it as a server-side header. Staff open the protected dashboard from the CRM project in Vercel.
 
 ## CRM environment
 
@@ -33,7 +33,9 @@ Telegram credentials, the database URL, CRM credentials and the allowlist of pub
 
 ```text
 DATABASE_URL
+DATABASE_URL_UNPOOLED
 CONTACT_ALLOWED_ORIGINS
+CONTACT_PROXY_SHARED_SECRET
 TELEGRAM_BOT_TOKEN
 TELEGRAM_CHAT_ID
 TELEGRAM_WEBHOOK_SECRET

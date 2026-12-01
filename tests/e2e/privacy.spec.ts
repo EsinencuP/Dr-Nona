@@ -10,6 +10,25 @@ for (const locale of ["ru", "ro"] as const) {
   const accept = locale === "ro" ? "Acceptă" : "Принять";
   const settings = locale === "ro" ? "Setări cookies" : "Настройки cookies";
 
+  test(`${locale}: the cookie notice leaves the footer accessible at the end of the page`, async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto(prefix);
+    const notice = page.locator(".privacy-notice");
+    await expect(notice).toBeInViewport();
+    if (isMobile) {
+      await expect.poll(async () => (await notice.boundingBox())?.height).toBeLessThanOrEqual(290);
+    }
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const footer = page.getByRole("contentinfo");
+    await expect.poll(() => footer.evaluate((element) => Math.abs(element.getBoundingClientRect().bottom - innerHeight)))
+      .toBeLessThanOrEqual(1);
+    await expect(page.getByRole("button", { name: settings, exact: true })).toBeInViewport();
+    await page.getByRole("button", { name: settings, exact: true }).click();
+    await expect(notice.getByRole("button", { name: reject, exact: true })).toBeFocused();
+    await expect(notice.getByRole("button", { name: reject, exact: true })).toBeInViewport();
+  });
+
   test(`${locale}: first visit defaults off, offers equal choices and remembers refusal`, async ({ page, context }) => {
     await page.goto(`${prefix}/product/lord-deodorant?utm_source=before-consent`);
     const notice = page.locator(".privacy-notice");

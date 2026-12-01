@@ -191,10 +191,10 @@
 }
 
 .privacy-notice {
-  position: fixed;
+  position: sticky;
   z-index: var(--z-overlay);
-  right: 20px;
   bottom: 20px;
+  margin: 0 20px 12px auto;
   width: min(620px, calc(100% - 40px));
   max-height: calc(100svh - var(--header-height) - 40px);
   overflow-y: auto;
@@ -251,10 +251,6 @@
   cursor: pointer;
 }
 
-.privacy-notice-spacer {
-  height: var(--privacy-notice-height, 380px);
-}
-
 html:has(.privacy-notice) {
   scroll-padding-bottom: var(--privacy-notice-height, 380px);
 }
@@ -270,15 +266,37 @@ body:has(input:focus, textarea:focus, select:focus, [contenteditable="true"]:foc
 
 @media (max-width: 640px) {
   .privacy-notice {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    width: calc(100% - 24px);
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 16px);
+    margin-right: 8px;
     max-height: calc(100svh - var(--header-height) - 32px - env(safe-area-inset-bottom, 0px));
-    padding: 20px;
+    padding: 12px;
+    border-radius: 14px;
   }
 
   .privacy-notice h2 {
-    font-size: 1.6rem;
+    margin-bottom: 6px;
+    font-size: 1.375rem;
+  }
+
+  .privacy-notice p,
+  .privacy-notice .privacy-notice__detail {
+    margin-bottom: 6px;
+    font-size: var(--type-caption);
+    line-height: 1.3;
+  }
+
+  .privacy-notice .inline-link {
+    font-size: var(--type-body-sm);
+  }
+
+  .privacy-notice__actions {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .privacy-notice__actions .button {
+    padding-block: 8px;
   }
 }
 
@@ -305,7 +323,7 @@ body:has(input:focus, textarea:focus, select:focus, [contenteditable="true"]:foc
     font-size: 1rem;
   }
 
-  html:has(.mobile-contact-action) {
+  html:has(.mobile-contact-action):not(:has(.privacy-notice)) {
     scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
@@ -317,8 +335,7 @@ body:has(input:focus, textarea:focus, select:focus, [contenteditable="true"]:foc
 
 @media print {
   .mobile-contact-action,
-  .privacy-notice,
-  .privacy-notice-spacer {
+  .privacy-notice {
     display: none;
   }
 }
