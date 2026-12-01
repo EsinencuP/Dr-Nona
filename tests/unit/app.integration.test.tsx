@@ -112,12 +112,16 @@ describe("Dr. Nona application", () => {
     ).toBeInTheDocument();
   });
 
-  test("exposes the temporary CRM entry from the e-catalog header", async () => {
+  test("keeps CRM access out of the catalogue navigation", async () => {
+    const user = userEvent.setup();
     renderApp("/");
 
-    expect(
-      await screen.findByRole("link", { name: "Открыть внутреннюю CRM" })
-    ).toHaveAttribute("href", "http://127.0.0.1:3001/dashboard");
+    const header = within(screen.getByRole("banner"));
+    expect(header.queryByRole("link", { name: /CRM/i })).not.toBeInTheDocument();
+
+    await user.click(header.getByRole("button", { name: "Открыть меню" }));
+    const menu = within(header.getByRole("dialog", { name: "Мобильная навигация" }));
+    expect(menu.queryByRole("link", { name: /CRM/i })).not.toBeInTheDocument();
   });
 
   test("serves responsive AVIF and WebP product images with a PNG fallback", async () => {
