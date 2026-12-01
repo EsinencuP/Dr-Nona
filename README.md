@@ -28,11 +28,11 @@ Open `http://127.0.0.1:4173`. Run the separate CRM at `http://127.0.0.1:3001` so
 
 ## VPS deployment
 
-The public catalogue `https://www.drnona.md` runs on a VPS with Docker Compose: Caddy terminates TLS and `server/vps/catalog-server.ts` serves the prerendered build and the same-origin `/api` proxy. The CRM stays on Vercel with its database in Neon. Build the server bundle with `npm run build:server` and follow [VPS deployment](docs/VPS_DEPLOYMENT.md).
+The repository also provides a self-hosted Docker Compose runtime. Caddy terminates TLS and `server/vps/catalog-server.ts` serves the prerendered build and the same-origin `/api` proxy. Build the server bundle with `npm run build:server` and follow [VPS deployment](docs/VPS_DEPLOYMENT.md).
 
 ## Vercel deployment
 
-The contact endpoint in `api/applications.ts` is a same-origin Vercel proxy.
+The public catalogue at `https://www.drnona.md` runs on Vercel. The contact endpoint in `api/applications.ts` is a same-origin proxy.
 Set `CRM_APPLICATIONS_API_URL` to the deployed Dr-Nona-CRM
 `/api/applications` route. Staff open the protected dashboard from the CRM project in Vercel.
 Telegram and database credentials stay in the

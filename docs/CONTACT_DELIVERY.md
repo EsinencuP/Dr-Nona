@@ -14,7 +14,7 @@ Last verified: 2026-09-03 against `src/features/contact/`, `api/applications.ts`
 6. Dr-Nona-CRM persists the request and sends the Telegram message.
 7. The response status and public JSON body are returned unchanged to the browser.
 
-Success appears only after the CRM backend returns HTTP 201. Network, validation and provider failures preserve the entered form data.
+The catalogue shows an accepted order after the CRM returns HTTP 201 or 202 with an accepted receipt and a request ID. Network and validation failures preserve the entered form data.
 
 ## E-catalog environment
 
@@ -48,6 +48,7 @@ See the [Dr-Nona-CRM repository](https://github.com/EsinencuP/Dr-Nona-CRM) for t
 ## Response contract
 
 - HTTP 201: application persisted and Telegram accepted it
+- HTTP 202: application persisted and Telegram delivery is pending
 - HTTP 400: the CRM rejected the payload
 - HTTP 403: the public origin is not approved by the CRM
 - HTTP 405: method is not POST
