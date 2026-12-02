@@ -88,16 +88,13 @@ test("selection persists after refresh and removal updates storage", async ({
   });
   const firstCard = page.locator(".product-card").first();
   const productName = await firstCard.getByRole("heading", { level: 2 }).innerText();
+  const selectionLink = page.getByRole("banner").getByRole("link", { name: "Оформить заказ: 1" });
   await firstCard.getByRole("button", { name: "В подборку" }).click();
-  await expect(
-    page.getByRole("link", { name: "Оформить заказ: 1" })
-  ).toBeVisible();
+  await expect(selectionLink).toBeVisible();
 
   await page.reload();
-  await expect(
-    page.getByRole("link", { name: "Оформить заказ: 1" })
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Оформить заказ: 1" }).click();
+  await expect(selectionLink).toBeVisible();
+  await selectionLink.click();
   await expect(
     page.getByRole("heading", { level: 2, name: productName })
   ).toBeVisible();
@@ -121,9 +118,10 @@ test("selection persists after refresh and removal updates storage", async ({
 test("selection count synchronizes between open tabs", async ({ context }) => {
   const firstTab = await context.newPage();
   const secondTab = await context.newPage();
+  const secondHeader = secondTab.getByRole("banner");
   await Promise.all([firstTab.goto("/products"), secondTab.goto("/products")]);
   await expect(firstTab.locator(".catalog-grid .product-card")).toHaveCount(51);
-  await expect(secondTab.getByRole("link", { name: "Оформить заказ: 0" })).toBeVisible();
+  await expect(secondHeader.getByRole("link", { name: "Оформить заказ: 0" })).toBeVisible();
 
   await firstTab
     .locator(".catalog-grid .product-card")
@@ -131,7 +129,7 @@ test("selection count synchronizes between open tabs", async ({ context }) => {
     .getByRole("button", { name: "В подборку" })
     .click();
 
-  await expect(secondTab.getByRole("link", { name: "Оформить заказ: 1" })).toBeVisible();
+  await expect(secondHeader.getByRole("link", { name: "Оформить заказ: 1" })).toBeVisible();
 });
 
 test("unknown deep links render the site 404", async ({ page }) => {
