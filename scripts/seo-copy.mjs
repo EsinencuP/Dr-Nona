@@ -15,7 +15,7 @@ const staticCopy = {
     "/selection": ["Выбранные продукты — Dr. Nona Moldova", "Ваша подборка продуктов Dr. Nona. Проверьте сохранённые позиции и перейдите к оформлению заказа."],
     "/bad-request": ["Некорректная ссылка — Dr. Nona Moldova", "Адрес страницы содержит некорректные символы. Вернитесь на главную страницу Dr. Nona Moldova или откройте каталог продукции."],
     "/faq": ["Вопросы и ответы — Dr. Nona Moldova", "Раздел вопросов и ответов Dr. Nona. Если нужных сведений нет на странице, обратитесь через контакты представительства в Молдове."],
-    "/privacypolicy": ["Политика конфиденциальности — Dr. Nona Moldova", "Данные обращений и хранилище браузера Dr. Nona Moldova. Рабочая версия политики; реквизиты оператора и сроки хранения требуют уточнения."],
+    "/privacypolicy": ["Политика конфиденциальности — Dr. Nona Moldova", "Как SC «VAINȘTEIN-SĂNĂTATE» SRL обрабатывает данные заказов, отзывов и браузера на сайте Dr. Nona Moldova: цели, сроки хранения и ваши права."],
     "/termsofuse": ["Условия использования сайта — Dr. Nona Moldova", "Условия использования сайта Dr. Nona International: правила доступа к материалам и положения об использовании опубликованной информации."],
     "/accessibility-statement": ["Доступность сайта — Dr. Nona Moldova", "Заявление Dr. Nona International о доступности: описание адаптаций сайта, доступных функций и контактов для обращений по вопросам доступности."],
     "/business": ["Информация о сотрудничестве — Dr. Nona Moldova", "Информационный раздел Dr. Nona International о сотрудничестве с компанией. Для уточнения условий в Молдове используйте страницу контактов."],
@@ -38,7 +38,7 @@ const staticCopy = {
   },
   ro: {
     "/reviews": ["Recenziile clienților — Dr. Nona Moldova", "Recenzii despre produsele Dr. Nona și experiențele clienților. Alege un produs după SKU sau trimite propria recenzie spre verificare."],
-    "/privacypolicy": ["Politica de confidențialitate — Dr. Nona Moldova", "Datele solicitărilor și stocarea în browser pentru Dr. Nona Moldova. Versiune de lucru; datele operatorului necesită precizare."],
+    "/privacypolicy": ["Politica de confidențialitate — Dr. Nona Moldova", "Cum prelucrează SC „VAINȘTEIN-SĂNĂTATE” SRL datele comenzilor, recenziilor și din browser pe site-ul Dr. Nona Moldova: scopuri, termene și drepturi."],
     "/": ["Dr. Nona Moldova — produse și Halo Complex™", "Descoperă produsele Dr. Nona în Moldova: îngrijirea feței, corpului și părului, suplimente și parfumuri. Catalogul și povestea Halo Complex™."],
     "/products": ["Catalog de produse și categorii — Dr. Nona Moldova", "Explorează catalogul Dr. Nona: creme, produse de igienă, băuturi, suplimente și parfumuri. Caută produse și consultă descrierile lor în română."],
     "/about": ["Despre brand și fondatori — Dr. Nona Moldova", "Cunoaște brandul Dr. Nona: istoria companiei, fondatorii, principiile și abordarea dezvoltării produselor. Acces la toate secțiunile despre companie."],

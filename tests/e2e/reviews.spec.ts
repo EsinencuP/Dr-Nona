@@ -31,6 +31,7 @@ test("reviews navigation, SKU selection, failed retry and moderation acknowledge
     .click();
   await expect(page.getByRole("heading", { name: "Отзывы", exact: true })).toBeVisible();
   await expect(page.locator(".reviews-header p")).toHaveCount(0);
+  await expect(page.locator("#write-review > p")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Оставить отзыв", exact: true })).toHaveCount(0);
   await expect(page.locator("#review-filter-product")).toHaveCount(0);
   await expect(page.locator('#review-product option[value=""]')).toHaveText("Отзыв о Dr. Nona");
@@ -65,6 +66,7 @@ test("Romanian form accepts general reviews and shows honest load failures", asy
   await page.goto("/ro/reviews");
   await expect(page.getByRole("heading", { name: "Recenzii", exact: true })).toBeVisible();
   await expect(page.locator(".reviews-header p")).toHaveCount(0);
+  await expect(page.locator("#write-review > p")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Lasă o recenzie", exact: true })).toHaveCount(0);
   await expect(page.locator("#review-filter-product")).toHaveCount(0);
   await expect(page.locator('#review-product option[value=""]')).toHaveText("Recenzie despre Dr. Nona");

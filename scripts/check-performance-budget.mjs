@@ -87,7 +87,7 @@ for (const route of manifest.routes) {
   const routeHtml = load(readFileSync(join("dist", route.path, "index.html"), "utf8"));
   const home = ["/", "/ru", "/ro", "/main", "/ru/main", "/ro/main"].includes(route.path);
   const heroPreloads = routeHtml('link[rel="preload"][as="image"][href^="/brand/hero/"]');
-  expect(heroPreloads.length === (home ? 2 : 0), `${route.path}: home hero preload scope is incorrect.`);
+  expect(heroPreloads.length === (home ? 1 : 0), `${route.path}: home hero preload scope is incorrect.`);
   if (route.locale === "ro") {
     expect(routeHtml('link[rel="preload"][href="/fonts/manrope-cyrillic.woff2"]').length === 0, `${route.path}: Russian-only font subset preloaded for Romanian shell.`);
   }

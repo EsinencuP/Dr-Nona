@@ -79,7 +79,7 @@ export function PrivacyNotice() {
   if (!visible) return null;
   return (
     <section ref={notice} className="privacy-notice" aria-labelledby="privacy-notice-title" aria-describedby="privacy-notice-text">
-      <div>
+      <div className="privacy-notice__body">
         <h2 id="privacy-notice-title">{copy.title}</h2>
         <p id="privacy-notice-text">{copy.text}</p>
         <p className="privacy-notice__detail">{copy.detail}</p>

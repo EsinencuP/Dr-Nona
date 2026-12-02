@@ -43,6 +43,29 @@ const repositoryIsShallow =
     encoding: "utf8",
   }).trim() === "true";
 
+async function hasCommitAncestor(head, ancestor) {
+  const pending = [head];
+  const visited = new Set();
+  while (pending.length > 0) {
+    const commit = pending.pop();
+    if (commit === ancestor) return true;
+    if (visited.has(commit)) continue;
+    visited.add(commit);
+
+    if (repositoryIsShallow && !await gitCheck([
+      "rev-parse", "--verify", "--quiet", `${commit}^{commit}`,
+    ])) continue;
+
+    // Read stored parents independently of shallow markers and replacement refs.
+    const [header] = execFileSync("git", ["--no-replace-objects", "cat-file", "commit", commit], {
+      encoding: "utf8",
+    }).split("\n\n", 1);
+    const parents = header.split("\n").filter(line => line.startsWith("parent "));
+    for (const parent of parents.reverse()) pending.push(parent.slice("parent ".length));
+  }
+  return false;
+}
+
 const productCounts = products.reduce(
   (counts, product) => {
     counts[product.publicationStatus] += 1;
@@ -130,15 +153,18 @@ if (release.status === "release-ready" && release.blockers.length) {
 const releaseCommitAvailable = await gitCheck([
   "rev-parse", "--verify", "--quiet", `${release.commit}^{commit}`,
 ]);
-if (releaseCommitAvailable && !await gitCheck([
-  "merge-base", "--is-ancestor", release.commit, currentCommit,
-])) {
-  errors.push(
-    `release status base commit ${release.commit} is not an ancestor of HEAD ${currentCommit}`
-  );
-} else if (!releaseCommitAvailable && !repositoryIsShallow) {
+if (releaseCommitAvailable) {
+  const baseCommit = execFileSync("git", ["rev-parse", "--verify", `${release.commit}^{commit}`], {
+    encoding: "utf8",
+  }).trim();
+  if (!await hasCommitAncestor(currentCommit, baseCommit)) {
+    errors.push(
+      `release status base commit ${release.commit} is not an ancestor of HEAD ${currentCommit}`
+    );
+  }
+} else if (!repositoryIsShallow) {
   errors.push(`release status base commit ${release.commit} is unavailable`);
-} else if (!releaseCommitAvailable) {
+} else {
   console.warn(
     `Documentation: base commit ${release.commit} is outside the shallow checkout; ancestry verification deferred.`
   );

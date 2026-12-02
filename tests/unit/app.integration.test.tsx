@@ -107,9 +107,11 @@ describe("Dr. Nona application", () => {
       })
     );
 
+    const header = await screen.findByRole("banner");
     expect(
-      await screen.findByRole("link", { name: "Оформить заказ: 1" })
+      await within(header).findByRole("link", { name: "Оформить заказ: 1" })
     ).toBeInTheDocument();
+    expect(document.querySelector(".mobile-contact-action a")).toHaveAttribute("href", "/selection");
   });
 
   test("keeps CRM access out of the catalogue navigation", async () => {

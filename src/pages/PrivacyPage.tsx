@@ -16,14 +16,27 @@ export default function PrivacyPage() {
         <p className="privacy-page__date">{copy.updated}</p>
       </header>
       <div className="privacy-page__body">
-        <aside className="privacy-page__status">
-          <h2>{copy.statusTitle}</h2>
-          <p>{copy.status}</p>
+        <aside className="privacy-page__operator" aria-labelledby="privacy-operator-title">
+          <h2 id="privacy-operator-title">{copy.operatorTitle}</h2>
+          <dl>
+            {copy.operator.map((row) => <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>{row.href ? <a className="inline-link" href={row.href}>{row.value}</a> : row.value}</dd>
+            </div>)}
+          </dl>
         </aside>
+        <nav className="privacy-page__toc" aria-labelledby="privacy-toc-title">
+          <h2 id="privacy-toc-title">{copy.tocLabel}</h2>
+          <ol>
+            {copy.sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.title.replace(/^\d+\.\s*/u, "")}</a></li>)}
+          </ol>
+        </nav>
         {copy.sections.map((section) => (
           <section key={section.id} id={section.id} aria-labelledby={`privacy-${section.id}`}>
             <h2 id={`privacy-${section.id}`}>{section.title}</h2>
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {section.list ? <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+            {section.after?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </section>
         ))}
         <section aria-labelledby="privacy-storage-title">
@@ -38,7 +51,7 @@ export default function PrivacyPage() {
           <button className="button button--primary" onClick={openPrivacyPreferences} type="button">{copy.settings}</button>
           <Link className="inline-link" to="/contactus">{copy.contact}</Link>
         </div>
-        <p><a className="inline-link" href="https://datepersonale.md/about/faq/">{copy.authorityLabel}</a></p>
+        <p><a className="inline-link" href="https://datepersonale.md/">{copy.authorityLabel}</a></p>
       </div>
     </section>
   );

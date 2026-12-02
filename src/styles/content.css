@@ -562,15 +562,72 @@
   font-size: var(--type-body-sm);
 }
 
-.privacy-page__status {
+.privacy-page__operator {
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--mist);
 }
 
-.privacy-page__status p {
-  margin-bottom: 0;
+.privacy-page__body .privacy-page__operator h2,
+.privacy-page__body .privacy-page__toc h2 {
+  font-size: var(--type-card-title);
+}
+
+.privacy-page__operator dl {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 10px 24px;
+  margin: 0;
+}
+
+.privacy-page__operator dl > div {
+  display: contents;
+}
+
+.privacy-page__operator dt {
+  color: var(--muted);
+}
+
+.privacy-page__operator dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page__toc {
+  margin-top: 36px;
+}
+
+.privacy-page__toc ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.privacy-page__body > section > ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-left: 1.25em;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.privacy-page__body > section[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 560px) {
+  .privacy-page__operator dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .privacy-page__operator dl > div + div dt {
+    margin-top: 12px;
+  }
 }
 
 .privacy-storage-list {

@@ -214,7 +214,6 @@ function Footer() {
         information: "Informații",
         contacts: "Contacte",
         certificates: "Certificate",
-        faq: "Întrebări și răspunsuri",
         contact: "Contact",
         social: "Rețele sociale",
         socialPending: "Link neadăugat",
@@ -228,7 +227,6 @@ function Footer() {
         information: "Информация",
         contacts: "Контакты",
         certificates: "Сертификаты",
-        faq: "Вопросы и ответы",
         contact: "Связь",
         social: "Социальные сети",
         socialPending: "Ссылка не добавлена",
@@ -255,7 +253,6 @@ function Footer() {
           <p className="footer-title">{copy.information}</p>
           <Link to="/contactus">{copy.contacts}</Link>
           <Link to="/certificates">{copy.certificates}</Link>
-          <Link to="/faq">{copy.faq}</Link>
         </div>
         <div>
           <p className="footer-title">{copy.contact}</p>

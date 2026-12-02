@@ -595,37 +595,31 @@ test.describe("5 · Mobile layout integrity", () => {
     await expect(mobilePanel).toBeHidden();
   });
 
-  test("mobile hero principles show a full snap card and continuation hint", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await prepare(page, "/");
-    const rail = page.locator(".hero-benefits");
-    const firstCard = rail.locator(".hero-benefit").first();
-    const hint = page.locator(".hero-benefits__hint");
-    await expect(rail).toBeVisible();
-    await expect(hint).toBeVisible();
-    await expect(hint).toContainText(/3/);
-    const geometry = await page.evaluate(() => {
-      const railElement = document.querySelector<HTMLElement>(".hero-benefits");
-      const card = railElement?.querySelector<HTMLElement>(".hero-benefit");
-      if (!railElement || !card) return null;
-      const railBox = railElement.getBoundingClientRect();
-      const cardBox = card.getBoundingClientRect();
-      return {
-        railWidth: railBox.width,
-        cardWidth: cardBox.width,
-        cardClipsText: card.scrollWidth > card.clientWidth + 1 || card.scrollHeight > card.clientHeight + 1,
-        overflowX: getComputedStyle(railElement).overflowX,
-        snapType: getComputedStyle(railElement).scrollSnapType,
-      };
-    });
-    expect(geometry).not.toBeNull();
-    expect(Math.abs((geometry?.railWidth ?? 0) - (geometry?.cardWidth ?? 0))).toBeLessThanOrEqual(2);
-    expect(geometry?.cardClipsText).toBe(false);
-    expect(geometry?.overflowX).toBe("auto");
-    expect(geometry?.snapType).toContain("x");
-    await expect(firstCard).toBeInViewport();
-    await prepare(page, "/ro");
-    await expect(page.locator(".hero-benefits__hint")).toContainText("Încă 3 principii");
+  test("mobile hero shows only the title over a photo that keeps every product in frame", async ({ page }) => {
+    for (const path of ["/", "/ro"]) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await prepare(page, path);
+      await expect(page.locator(".hero-copy h1")).toBeInViewport();
+      await expect(page.locator(".hero-lead")).toBeHidden();
+      await expect(page.locator(".hero-benefits")).toBeHidden();
+      await expect(page.locator(".hero-benefits__hint")).toBeHidden();
+      const geometry = await page.evaluate(() => {
+        const hero = document.querySelector<HTMLElement>(".home-hero")!.getBoundingClientRect();
+        const title = document.querySelector<HTMLElement>(".hero-copy h1")!.getBoundingClientRect();
+        const visual = document.querySelector<HTMLElement>(".hero-visual")!;
+        const imageHeight = innerWidth * 1.8 * 941 / 1672;
+        return {
+          backgroundSize: getComputedStyle(visual).backgroundSize,
+          titleOverlapsPhoto: title.bottom > hero.bottom - imageHeight,
+          titleAbovePackshots: title.bottom <= hero.bottom - imageHeight * 0.76,
+          heroFitsScreen: hero.bottom <= innerHeight + 1,
+        };
+      });
+      expect(geometry.backgroundSize).toMatch(/^180%( auto)?$/u);
+      expect(geometry.titleOverlapsPhoto).toBe(true);
+      expect(geometry.titleAbovePackshots).toBe(true);
+      expect(geometry.heroFitsScreen).toBe(true);
+    }
   });
 
   test("contact form inputs are accessible on mobile 375px", async ({ page }) => {

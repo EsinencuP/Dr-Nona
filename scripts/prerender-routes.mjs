@@ -30,10 +30,14 @@ for (const route of manifest.routes) {
     const copy = privacyContent[route.locale === "ro" ? "ro" : "ru"];
     const content = $("[data-prerendered-route]");
     content.append($("<p>").text(copy.updated));
-    content.append($("<h2>").text(copy.statusTitle), $("<p>").text(copy.status));
+    const operator = $("<dl>");
+    for (const row of copy.operator) operator.append($("<dt>").text(row.label), $("<dd>").text(row.value));
+    content.append($("<h2>").text(copy.operatorTitle), operator);
     for (const section of copy.sections) {
       const node = $("<section>").attr("id", section.id).append($("<h2>").text(section.title));
       for (const paragraph of section.paragraphs) node.append($("<p>").text(paragraph));
+      if (section.list) node.append($("<ul>").append(section.list.map((item) => $("<li>").text(item))));
+      for (const paragraph of section.after ?? []) node.append($("<p>").text(paragraph));
       content.append(node);
     }
     content.append($("<h2>").text(copy.storageTitle));
@@ -44,7 +48,7 @@ for (const route of manifest.routes) {
     content.append(inventory);
     const prefix = route.path.startsWith("/ro/") ? "/ro" : route.path.startsWith("/ru/") ? "/ru" : "";
     content.append($("<p>").append($("<a>").attr("href", `${prefix}/contactus`).text(copy.contact)));
-    content.append($("<p>").append($("<a>").attr("href", "https://datepersonale.md/about/faq/").text(copy.authorityLabel)));
+    content.append($("<p>").append($("<a>").attr("href", "https://datepersonale.md/").text(copy.authorityLabel)));
   }
   $("html").attr("lang", route.locale === "ro" ? "ro" : "ru");
   $("html").attr("data-site-origin", siteOrigin);

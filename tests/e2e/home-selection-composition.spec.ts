@@ -63,8 +63,12 @@ test("home and selection keep the approved composition at priority widths", asyn
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
     });
-    expect(homeLayout.heroBottom).toBeGreaterThanOrEqual(viewport.height - 1);
-    expect(homeLayout.scienceTop).toBeGreaterThanOrEqual(viewport.height - 1);
+    if (viewport.width <= 640) {
+      expect(homeLayout.heroBottom).toBeLessThanOrEqual(viewport.height + 1);
+    } else {
+      expect(homeLayout.heroBottom).toBeGreaterThanOrEqual(viewport.height - 1);
+    }
+    expect(homeLayout.scienceTop).toBeGreaterThanOrEqual(homeLayout.heroBottom - 1);
     expect(homeLayout.columns).toBe(viewport.width <= 960 ? 1 : 2);
     expect(homeLayout.clipped).toEqual([]);
     expect(homeLayout.overflow).toBe(false);
