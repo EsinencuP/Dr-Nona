@@ -55,7 +55,8 @@ for (const locale of ["ru", "ro"] as const) {
     expect(await page.evaluate(() => sessionStorage.getItem("session_product_history"))).toBeNull();
   });
 
-  test(`${locale}: optional data starts after acceptance and can be revoked`, async ({ page }) => {
+  test(`${locale}: optional data starts after acceptance and can be revoked`, async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(`${prefix}/product/lord-deodorant?utm_source=permitted`);
     const notice = page.locator(".privacy-notice");
     await notice.getByRole("button", { name: accept, exact: true }).click();
@@ -64,6 +65,10 @@ for (const locale of ["ru", "ro"] as const) {
     const preferences = page.getByRole("button", { name: settings, exact: true });
     await preferences.click();
     await expect(notice.getByRole("button", { name: reject, exact: true })).toBeFocused();
+    if (isMobile) {
+      await expect.poll(async () => (await notice.boundingBox())?.height).toBeLessThanOrEqual(290);
+      await expect(notice.locator(".privacy-notice__actions")).toBeInViewport({ ratio: 1 });
+    }
     await notice.getByRole("button", { name: reject, exact: true }).click();
     await expect(notice).toHaveCount(0);
     await expect(preferences).toBeFocused();

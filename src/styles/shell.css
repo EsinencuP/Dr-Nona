@@ -294,9 +294,15 @@ body:has(input:focus, textarea:focus, select:focus, [contenteditable="true"]:foc
     bottom: calc(8px + env(safe-area-inset-bottom, 0px));
     width: calc(100% - 16px);
     margin-right: 8px;
-    max-height: calc(100svh - var(--header-height) - 32px - env(safe-area-inset-bottom, 0px));
+    max-height: min(290px, 50svh, calc(100svh - var(--header-height) - 32px - env(safe-area-inset-bottom, 0px)));
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     padding: 12px;
     border-radius: 14px;
+  }
+
+  .privacy-notice__body {
+    overflow-y: auto;
   }
 
   .privacy-notice h2 {
