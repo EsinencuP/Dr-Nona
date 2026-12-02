@@ -121,7 +121,7 @@ for (const locale of ["ru", "ro"] as const) {
         await expect(page.locator(".product-stage img")).toBeVisible();
         await expect(page.locator(".product-select-button")).toBeVisible();
         await page.locator(".product-stage img").evaluate((element: HTMLImageElement) => element.decode());
-        const state = await page.evaluate(() => {
+        await expect.poll(() => page.evaluate(() => {
           const title = document.querySelector("h1")!, image = document.querySelector<HTMLImageElement>(".product-stage img")!;
           const stage = document.querySelector(".product-stage")!.getBoundingClientRect();
           const action = document.querySelector(".product-select-button")!.getBoundingClientRect();
@@ -138,8 +138,9 @@ for (const locale of ["ru", "ro"] as const) {
             contain: getComputedStyle(image).objectFit === "contain",
             clamp: getComputedStyle(title).webkitLineClamp,
           };
+        }), { message: `${locale}/${product.slug} at ${width}px` }).toEqual({
+          overflow: false, titleOverflow: false, overlap: false, loaded: true, contain: true, clamp: "none",
         });
-        expect(state, `${locale}/${product.slug} at ${width}px`).toEqual({ overflow: false, titleOverflow: false, overlap: false, loaded: true, contain: true, clamp: "none" });
       }
     }
   });
