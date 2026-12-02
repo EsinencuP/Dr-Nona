@@ -14,7 +14,7 @@ Last verified: 2026-09-03 against `src/features/contact/`, `api/applications.ts`
 6. Dr-Nona-CRM persists the request and sends the Telegram message.
 7. The response status and public JSON body are returned unchanged to the browser.
 
-The catalogue shows an accepted order after the CRM returns HTTP 201 or 202 with an accepted receipt and a request ID. Network and validation failures preserve the entered form data.
+The catalogue shows the eight-digit order number from the accepted HTTP 201 or 202 receipt. The CRM also returns the request UUID for compatibility. Network and validation failures preserve the entered form data.
 
 ## E-catalog environment
 
