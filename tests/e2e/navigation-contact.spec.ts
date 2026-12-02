@@ -35,6 +35,8 @@ test("navigation works for desktop and mobile Chromium", async ({
   page,
 }, testInfo) => {
   await page.goto("/");
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("link", { name: /crm/i })).toHaveCount(0);
 
   if (testInfo.project.name === "chromium-mobile") {
     const menu = page.locator(".mobile-menu-button");
@@ -43,6 +45,7 @@ test("navigation works for desktop and mobile Chromium", async ({
     await expect(
       page.getByRole("navigation", { name: "Мобильная навигация" })
     ).toBeVisible();
+    await expect(header.getByRole("link", { name: /crm/i })).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(menu).toBeFocused();

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-30",
-  "commit": "ebd6eb9f6c36",
-  "branch": "content/product-descriptions",
+  "asOf": "2026-12-02",
+  "commit": "e21980d80a2a0533a916d999f15fb73c73db0252",
+  "branch": "main",
   "status": "release-blocked",
-  "label": "Catalogue VPS runtime for www.drnona.md prepared; CRM stays on Vercel with Neon; legal, content and editorial approvals remain; production blocked",
-  "environment": "Windows local QA (Node 24.21.0 locally; catalogue image pins Node 22.23.1), Chromium desktop/mobile; target: catalogue on a VPS (Docker Compose, Caddy) at https://www.drnona.md, CRM on Vercel with Neon Postgres",
+  "label": "The catalogue and Productron CRM are live on Vercel; formal release approval remains blocked",
+  "environment": "Separate Vercel Production projects for the public catalogue at https://www.drnona.md and Productron CRM, with a clean Neon Postgres database for CRM",
   "counts": {
     "sourceProducts": 51,
     "publishedProducts": 51,
@@ -24,10 +24,10 @@
       "priority": "P0",
       "owner": "product",
       "status": "open",
-      "summary": "Telegram delivery, the application rate guard and the VPS catalogue runtime are prepared, but privacy approval, the production CRM deployment with the accepted-receipt contract and on-server order verification are open.",
+      "summary": "Productron CRM and Neon are connected, the existing bot can access the original chat, and the webhook is verified. Privacy approval and a live accepted order with confirmed Telegram delivery remain open.",
       "acceptanceCriteria": [
         "Approve the Moldova legal recipient, consent copy and retention policy.",
-        "Deploy the current CRM main to Vercel production with Neon, CONTACT_ALLOWED_ORIGINS=https://www.drnona.md and the shared proxy secret; keep the application rate guard.",
+        "Keep Productron CRM deployed from main with Neon, CONTACT_ALLOWED_ORIGINS=https://www.drnona.md and the shared proxy secret.",
         "Verify successful and failed submissions, lost-response retry and review moderation from https://www.drnona.md without duplicate delivery."
       ]
     },
@@ -51,7 +51,7 @@
       "summary": "The main-quality-gates ruleset requires the quality-gates check and blocks force pushes on main; a failing pull request has not yet demonstrated the block.",
       "acceptanceCriteria": [
         "Verify on a pull request that a failing quality-gates check blocks merge.",
-        "Deploy to the VPS only from a commit whose quality gates and release:check passed."
+        "Keep the quality-gates check required on main and run release:check for formal release approval."
       ]
     },
     {
@@ -59,9 +59,9 @@
       "priority": "P1",
       "owner": "engineering",
       "status": "open",
-      "summary": "The production origin is approved as https://www.drnona.md; deployment and live search-engine validation are pending.",
+      "summary": "The public catalogue is deployed at https://www.drnona.md. Live search-engine inspection remains pending.",
       "acceptanceCriteria": [
-        "Point www.drnona.md and drnona.md DNS to the VPS and build with SITE_URL=https://www.drnona.md.",
+        "Keep https://www.drnona.md as the canonical Vercel production origin.",
         "Deploy prerendered canonical routes, sitemap and robots policy with CATALOG_ACCESS=public.",
         "Pass live URL inspection and structured-data validation without critical errors; product rich results are not expected (D-071)."
       ]

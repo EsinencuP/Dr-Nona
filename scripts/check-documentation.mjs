@@ -7,6 +7,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { hasCurrentTranslationApproval, romanianFields } from "./romanian-translation-approval-lib.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -21,27 +22,19 @@ const currentCommit = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
 
-function commitIsAncestor(ancestor, descendant) {
-  try {
-    execFileSync(
-      "git",
-      ["merge-base", "--is-ancestor", ancestor, descendant],
-      { stdio: "ignore" }
-    );
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function commitIsAvailable(commit) {
-  try {
-    execFileSync("git", ["cat-file", "-e", `${commit}^{commit}`], {
-      stdio: "ignore",
-    });
-    return true;
-  } catch {
-    return false;
+async function gitCheck(args) {
+  for (const retryDelay of [250, 500, 0]) {
+    try {
+      execFileSync("git", args, { stdio: "pipe" });
+      return true;
+    } catch (error) {
+      if (error.status === 1) return false;
+      const transient =
+        error.code === "EAGAIN" || error.code === "ENOMEM" ||
+        error.signal === "SIGKILL";
+      if (!transient || retryDelay === 0) throw error;
+      await delay(retryDelay);
+    }
   }
 }
 
@@ -134,16 +127,18 @@ for (const blocker of release.resolvedBlockers ?? []) {
 if (release.status === "release-ready" && release.blockers.length) {
   errors.push("release-ready cannot contain open blockers");
 }
-if (
-  commitIsAvailable(release.commit) &&
-  !commitIsAncestor(release.commit, currentCommit)
-) {
+const releaseCommitAvailable = await gitCheck([
+  "rev-parse", "--verify", "--quiet", `${release.commit}^{commit}`,
+]);
+if (releaseCommitAvailable && !await gitCheck([
+  "merge-base", "--is-ancestor", release.commit, currentCommit,
+])) {
   errors.push(
     `release status base commit ${release.commit} is not an ancestor of HEAD ${currentCommit}`
   );
-} else if (!commitIsAvailable(release.commit) && !repositoryIsShallow) {
+} else if (!releaseCommitAvailable && !repositoryIsShallow) {
   errors.push(`release status base commit ${release.commit} is unavailable`);
-} else if (!commitIsAvailable(release.commit)) {
+} else if (!releaseCommitAvailable) {
   console.warn(
     `Documentation: base commit ${release.commit} is outside the shallow checkout; ancestry verification deferred.`
   );

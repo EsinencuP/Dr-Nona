@@ -35,7 +35,7 @@ The repository also provides a self-hosted Docker Compose runtime. Caddy termina
 The public catalogue at `https://www.drnona.md` runs on Vercel. The contact endpoint in `api/applications.ts` is a same-origin proxy.
 Set `CRM_APPLICATIONS_API_URL` to the deployed Dr-Nona-CRM
 `/api/applications` route. Staff open the protected dashboard from the CRM project in Vercel.
-Telegram and database credentials stay in the
+Telegram and database credentials stay in the CRM project's Vercel settings. The backend source lives in the
 [Dr-Nona-CRM repository](https://github.com/EsinencuP/Dr-Nona-CRM). See
 [contact delivery](docs/CONTACT_DELIVERY.md) for the complete deployment
 contract.
