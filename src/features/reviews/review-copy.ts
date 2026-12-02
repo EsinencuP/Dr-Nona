@@ -3,8 +3,6 @@ export const reviewCopy = {
     missingSku: "SKU не указан",
     title: "Отзывы",
     write: "Оставить отзыв",
-    formIntro:
-      "Поделитесь впечатлениями о конкретном продукте или о Dr. Nona в целом. Отзыв появится после одобрения администратором.",
     name: "Ваше имя",
     body: "Ваш отзыв",
     product: "О чём отзыв",
@@ -30,8 +28,6 @@ export const reviewCopy = {
     missingSku: "SKU neindicat",
     title: "Recenzii",
     write: "Lasă o recenzie",
-    formIntro:
-      "Împărtășește experiența cu un produs sau cu Dr. Nona în general. Recenzia va apărea după aprobarea administratorului.",
     name: "Numele tău",
     body: "Recenzia ta",
     product: "Subiectul recenziei",

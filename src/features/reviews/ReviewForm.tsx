@@ -48,7 +48,6 @@ export function ReviewForm({
   return (
     <section id="write-review" className="review-form-panel" aria-labelledby="review-form-title">
       <h2 id="review-form-title">{copy.write}</h2>
-      <p>{copy.formIntro}</p>
       {status === "accepted" ? (
         <>
           <p ref={feedback} tabIndex={-1} role="status">
