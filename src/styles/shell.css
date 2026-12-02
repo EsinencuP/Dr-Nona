@@ -110,7 +110,13 @@
 .footer-bottom div {
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 0 22px;
+}
+
+.footer-bottom div > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .toast {
@@ -178,7 +184,6 @@
 }
 
 .footer-privacy-settings {
-  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;

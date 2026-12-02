@@ -1,6 +1,4 @@
-// TODO: вставьте полные HTTPS-ссылки на страницы Dr. Nona Moldova.
-// Пока строка пустая, в футере отображается иконка без ссылки.
 export const socialLinks = {
-  instagram: "", // https://www.instagram.com/...
-  facebook: "", // https://www.facebook.com/...
+  instagram: "https://www.instagram.com/dr.nona_moldova/",
+  facebook: "https://www.facebook.com/profile.php?id=61579934888754",
 };

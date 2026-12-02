@@ -8,6 +8,7 @@ export type ApplicationApiResult =
   | {
       kind: "success";
       requestId: string;
+      orderNumber?: number;
       delivery: ApplicationDelivery;
     }
   | {
@@ -62,6 +63,9 @@ export async function submitApplication(
     return {
       kind: "success",
       requestId: body.requestId,
+      ...(typeof body.orderNumber === "number" && /^[1-9]\d{7}$/.test(String(body.orderNumber))
+        ? { orderNumber: body.orderNumber }
+        : {}),
       delivery: { telegram: body.delivery.telegram },
     };
   }

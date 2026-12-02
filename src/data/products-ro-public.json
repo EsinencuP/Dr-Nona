@@ -2069,6 +2069,44 @@
       "textHash": "db509e7b8ba66890c667a669f5903d09c580caa7fc8decede3a16b43c17f54bc"
     }
   },
+  "faya-deodorant": {
+    "officialName": "Deodorant FAYA",
+    "shortDescription": "Prospețime și protecție pe tot parcursul zilei cu deodorantele Dr. Nona",
+    "longDescription": "Prospețime și protecție pe tot parcursul zilei cu deodorantele Dr. Nona\n\nFaya Deodorant — parfumul cald și profund al liniei FAYA. Protejează împotriva mirosului neplăcut și a transpirației până la 24 de ore, lăsând pielea uscată și proaspătă.\n\nUleiurile aromatice din compoziție se îmbină cu mirosul natural al pielii și creează o notă individuală a parfumului.\n\nDeodorantul conține Halo Complex și sare din Marea Moartă, precum și ulei de jojoba și ulei din semințe de măceș.\n\nAlegeți-vă parfumul de prospețime și încredere pentru fiecare zi împreună cu Dr. Nona.",
+    "ingredients": null,
+    "howToUse": null,
+    "category": "Igienă",
+    "imageAlt": "Deodorant FAYA Dr. Nona — ambalajul produsului",
+    "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+    "sourceBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Prospețime și protecție pe tot parcursul zilei cu deodorantele Dr. Nona"
+      },
+      {
+        "type": "paragraph",
+        "text": "Faya Deodorant — parfumul cald și profund al liniei FAYA. Protejează împotriva mirosului neplăcut și a transpirației până la 24 de ore, lăsând pielea uscată și proaspătă."
+      },
+      {
+        "type": "paragraph",
+        "text": "Uleiurile aromatice din compoziție se îmbină cu mirosul natural al pielii și creează o notă individuală a parfumului."
+      },
+      {
+        "type": "paragraph",
+        "text": "Deodorantul conține Halo Complex și sare din Marea Moartă, precum și ulei de jojoba și ulei din semințe de măceș."
+      },
+      {
+        "type": "paragraph",
+        "text": "Alegeți-vă parfumul de prospețime și încredere pentru fiecare zi împreună cu Dr. Nona."
+      }
+    ],
+    "localSource": {
+      "method": "owner-authored-from-official-source",
+      "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+      "authoredAt": "2026-11-30",
+      "note": "Owner-requested product absent from drnona.md; copy written from the official Dr. Nona EU shop listing without health claims."
+    }
+  },
   "kiwi-deodorant": {
     "officialName": "Deodorant KIWI",
     "shortDescription": "Dr. Nona DEODORANT KIWI",
@@ -3404,44 +3442,6 @@
       "method": "verbatim-md-no-emoji",
       "sourceUrl": "https://www.drnona.md/parfume_faya_ro",
       "textHash": "0f3a973d108fea9ba94c7f404db1a79aca3e8bb830d2ad4e19409abe5292047e"
-    }
-  },
-  "faya-deodorant": {
-    "officialName": "Deodorant FAYA",
-    "shortDescription": "Prospețime și protecție pe tot parcursul zilei cu deodorantele Dr. Nona",
-    "longDescription": "Prospețime și protecție pe tot parcursul zilei cu deodorantele Dr. Nona\n\nFaya Deodorant — parfumul cald și profund al liniei FAYA. Protejează împotriva mirosului neplăcut și a transpirației până la 24 de ore, lăsând pielea uscată și proaspătă.\n\nUleiurile aromatice din compoziție se îmbină cu mirosul natural al pielii și creează o notă individuală a parfumului.\n\nDeodorantul conține Halo Complex și sare din Marea Moartă, precum și ulei de jojoba și ulei din semințe de măceș.\n\nAlegeți-vă parfumul de prospețime și încredere pentru fiecare zi împreună cu Dr. Nona.",
-    "ingredients": null,
-    "howToUse": null,
-    "category": "Igienă",
-    "imageAlt": "Deodorant FAYA Dr. Nona — ambalajul produsului",
-    "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
-    "sourceBlocks": [
-      {
-        "type": "paragraph",
-        "text": "Prospețime și protecție pe tot parcursul zilei cu deodorantele Dr. Nona"
-      },
-      {
-        "type": "paragraph",
-        "text": "Faya Deodorant — parfumul cald și profund al liniei FAYA. Protejează împotriva mirosului neplăcut și a transpirației până la 24 de ore, lăsând pielea uscată și proaspătă."
-      },
-      {
-        "type": "paragraph",
-        "text": "Uleiurile aromatice din compoziție se îmbină cu mirosul natural al pielii și creează o notă individuală a parfumului."
-      },
-      {
-        "type": "paragraph",
-        "text": "Deodorantul conține Halo Complex și sare din Marea Moartă, precum și ulei de jojoba și ulei din semințe de măceș."
-      },
-      {
-        "type": "paragraph",
-        "text": "Alegeți-vă parfumul de prospețime și încredere pentru fiecare zi împreună cu Dr. Nona."
-      }
-    ],
-    "localSource": {
-      "method": "owner-authored-from-official-source",
-      "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
-      "authoredAt": "2026-11-30",
-      "note": "Owner-requested product absent from drnona.md; copy written from the official Dr. Nona EU shop listing without health claims."
     }
   }
 }
