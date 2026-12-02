@@ -130,15 +130,24 @@ if (release.status === "release-ready" && release.blockers.length) {
 const releaseCommitAvailable = await gitCheck([
   "rev-parse", "--verify", "--quiet", `${release.commit}^{commit}`,
 ]);
-if (releaseCommitAvailable && !await gitCheck([
-  "merge-base", "--is-ancestor", release.commit, currentCommit,
-])) {
-  errors.push(
-    `release status base commit ${release.commit} is not an ancestor of HEAD ${currentCommit}`
-  );
-} else if (!releaseCommitAvailable && !repositoryIsShallow) {
+if (releaseCommitAvailable) {
+  const baseCommit = execFileSync("git", ["rev-parse", "--verify", `${release.commit}^{commit}`], {
+    encoding: "utf8",
+  }).trim();
+  // Inspect the actual reachable commit objects independently of cached ancestry metadata.
+  const ancestors = execFileSync(
+    "git",
+    ["--no-replace-objects", "-c", "core.commitGraph=false", "rev-list", currentCommit],
+    { encoding: "utf8" }
+  ).split(/\r?\n/);
+  if (!ancestors.includes(baseCommit)) {
+    errors.push(
+      `release status base commit ${release.commit} is not an ancestor of HEAD ${currentCommit}`
+    );
+  }
+} else if (!repositoryIsShallow) {
   errors.push(`release status base commit ${release.commit} is unavailable`);
-} else if (!releaseCommitAvailable) {
+} else {
   console.warn(
     `Documentation: base commit ${release.commit} is outside the shallow checkout; ancestry verification deferred.`
   );
