@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 const products = JSON.parse(readFileSync(new URL("../../src/data/products-public.json", import.meta.url), "utf8")) as Array<{ slug: string }>;
 
 const widths = [320, 375, 430, 641, 768, 960, 961, 1024, 1180, 1440, 1920, 844];
+const productGroups = [products.slice(0, 17), products.slice(17, 34), products.slice(34)];
 
 test("tablet packshots select enough pixels for their optical scale", async ({ browser }) => {
   for (const deviceScaleFactor of [1, 2]) {
@@ -107,41 +108,48 @@ for (const locale of ["ru", "ro"] as const) {
     }
   });
 
-  test(`${locale}: all 51 PDPs keep identity, media and action separate across the matrix`, async ({ page }) => {
-    test.setTimeout(180_000);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    expect(products).toHaveLength(51);
-    for (const product of products) {
-      await page.goto(`/${locale}/product/${product.slug}`);
-      await expect(page.locator(".product-select-button")).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
-      for (const width of widths) {
-        await page.setViewportSize({ width, height: width === 844 ? 390 : 900 });
-        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-        await expect(page.locator(".product-stage img")).toBeVisible();
-        await expect(page.locator(".product-select-button")).toBeVisible();
-        await page.locator(".product-stage img").evaluate((element: HTMLImageElement) => element.decode());
-        await expect.poll(() => page.evaluate(() => {
-          const title = document.querySelector("h1")!, image = document.querySelector<HTMLImageElement>(".product-stage img")!;
-          const stage = document.querySelector(".product-stage")!.getBoundingClientRect();
-          const action = document.querySelector(".product-select-button")!.getBoundingClientRect();
-          const identity = title.getBoundingClientRect();
-          const range = document.createRange();
-          range.selectNodeContents(title);
-          const text = range.getBoundingClientRect();
-          const overlap = (a: DOMRect, b: DOMRect) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
-          return {
-            overflow: document.documentElement.scrollWidth > innerWidth,
-            titleOverflow: text.left < identity.left - 1 || text.right > identity.right + 1,
-            overlap: overlap(stage, action) || overlap(stage, identity),
-            loaded: image.naturalWidth > 0 && image.naturalHeight > 0,
-            contain: getComputedStyle(image).objectFit === "contain",
-            clamp: getComputedStyle(title).webkitLineClamp,
-          };
-        }), { message: `${locale}/${product.slug} at ${width}px` }).toEqual({
-          overflow: false, titleOverflow: false, overlap: false, loaded: true, contain: true, clamp: "none",
-        });
+  for (const [index, group] of productGroups.entries()) {
+    test(`${locale}: PDP group ${index + 1} keeps identity, media and action separate across the matrix`, async ({ page }) => {
+      test.setTimeout(180_000);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(products).toHaveLength(51);
+      const title = page.getByRole("heading", { level: 1 });
+      const image = page.locator(".product-stage img");
+      const action = page.locator(".product-select-button");
+      for (const product of group) {
+        await page.goto(`/${locale}/product/${product.slug}`);
+        await expect(action).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        for (const width of widths) {
+          await page.setViewportSize({ width, height: width === 844 ? 390 : 900 });
+          await Promise.all([
+            expect(title).toBeVisible(),
+            expect(image).toBeVisible(),
+            expect(action).toBeVisible(),
+          ]);
+          await image.evaluate((element: HTMLImageElement) => element.decode());
+          await expect.poll(() => page.evaluate(() => {
+            const title = document.querySelector("h1")!, image = document.querySelector<HTMLImageElement>(".product-stage img")!;
+            const stage = document.querySelector(".product-stage")!.getBoundingClientRect();
+            const action = document.querySelector(".product-select-button")!.getBoundingClientRect();
+            const identity = title.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(title);
+            const text = range.getBoundingClientRect();
+            const overlap = (a: DOMRect, b: DOMRect) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+            return {
+              overflow: document.documentElement.scrollWidth > innerWidth,
+              titleOverflow: text.left < identity.left - 1 || text.right > identity.right + 1,
+              overlap: overlap(stage, action) || overlap(stage, identity),
+              loaded: image.naturalWidth > 0 && image.naturalHeight > 0,
+              contain: getComputedStyle(image).objectFit === "contain",
+              clamp: getComputedStyle(title).webkitLineClamp,
+            };
+          }), { message: `${locale}/${product.slug} at ${width}px` }).toEqual({
+            overflow: false, titleOverflow: false, overlap: false, loaded: true, contain: true, clamp: "none",
+          });
+        }
       }
-    }
-  });
+    });
+  }
 }
