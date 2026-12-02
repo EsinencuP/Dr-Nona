@@ -571,7 +571,7 @@ export function ApplicationForm({
         <h2 id="application-thanks-title">{copy.thanks}</h2>
         <p id="application-thanks-message">{copy.thanksMessage}</p>
         <p id="application-thanks-number" className="application-thanks__number">
-          {copy.requestNumber}: <strong>{result?.kind === "success" ? result.requestId : ""}</strong>
+          {copy.requestNumber}: <strong>{result?.kind === "success" ? (result.orderNumber ?? result.requestId) : ""}</strong>
         </p>
         <button
           type="button"
