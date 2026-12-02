@@ -168,6 +168,18 @@ body.menu-open {
   overflow: hidden;
 }
 
+/* Keep the footer on the bottom edge of the screen when a page is shorter than the viewport. */
+#root {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+#main-content {
+  flex: 1 0 auto;
+}
+
 button,
 input,
 select {

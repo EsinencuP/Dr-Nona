@@ -24,9 +24,8 @@
       "priority": "P0",
       "owner": "product",
       "status": "open",
-      "summary": "Productron CRM and Neon are connected, the existing bot can access the original chat, and the webhook is verified. Privacy approval and a live accepted order with confirmed Telegram delivery remain open.",
+      "summary": "Productron CRM and Neon are connected, the existing bot can access the original chat, and the webhook is verified. The privacy policy is final (D-079); a live accepted order with confirmed Telegram delivery remains open.",
       "acceptanceCriteria": [
-        "Approve the Moldova legal recipient, consent copy and retention policy.",
         "Keep Productron CRM deployed from main with Neon, CONTACT_ALLOWED_ORIGINS=https://www.drnona.md and the shared proxy secret.",
         "Verify successful and failed submissions, lost-response retry and review moderation from https://www.drnona.md without duplicate delivery."
       ]

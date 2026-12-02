@@ -134,9 +134,8 @@ test("Romanian UI does not invent localized URLs for original generic pages", as
   page,
 }) => {
   await page.goto("/ro");
-  const faq = page.getByRole("link", { name: "Întrebări și răspunsuri" }).first();
-  await expect(faq).toHaveAttribute("href", "/faq");
-  await faq.click();
+  await expect(page.locator(".site-footer a[href$='/faq']")).toHaveCount(0);
+  await page.goto("/faq");
 
   await expect(page).toHaveURL(/\/faq$/u);
   await expect(page.locator("html")).toHaveAttribute("lang", "ro");

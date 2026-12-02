@@ -34,7 +34,7 @@ for (const locale of ["ru", "ro"]) {
     }
   });
 
-  test(`${locale}: hero image fills the background behind readable copy and benefits`, async ({ page }) => {
+  test(`${locale}: hero image fills the background behind readable copy`, async ({ page }) => {
     for (const width of [320, 375, 430, 768, 1024, 1440, 1920, 2048, 844]) {
       await page.setViewportSize({ width, height: width === 844 ? 390 : 900 });
       await page.goto(`/${locale}`);
@@ -45,8 +45,10 @@ for (const locale of ["ru", "ro"]) {
         const hero = document.querySelector(".home-hero")!.getBoundingClientRect();
         const copy = document.querySelector(".hero-copy")!;
         const c = copy.getBoundingClientRect();
-        const benefits = document.querySelector(".hero-benefits")!.getBoundingClientRect();
-        const textBounds = [...copy.querySelectorAll("h1, p")].map((element) => {
+        const benefitsElement = document.querySelector<HTMLElement>(".hero-benefits")!;
+        const benefitsShown = getComputedStyle(benefitsElement).display !== "none";
+        const benefits = benefitsElement.getBoundingClientRect();
+        const textBounds = [...copy.querySelectorAll("h1, p")].filter((element) => getComputedStyle(element).display !== "none").map((element) => {
           const range = document.createRange();
           range.selectNodeContents(element);
           return range.getBoundingClientRect();
@@ -54,7 +56,8 @@ for (const locale of ["ru", "ro"]) {
         return {
           coversHero: Math.abs(m.left - hero.left) <= 1 && Math.abs(m.right - hero.right) <= 1
             && Math.abs(m.top - hero.top) <= 1 && Math.abs(m.bottom - hero.bottom) <= 1,
-          copyAboveBenefits: c.bottom <= benefits.top,
+          copyAboveBenefits: !benefitsShown || c.bottom <= benefits.top,
+          benefitsShown,
           textFits: textBounds.every((bounds) => bounds.left >= c.left - 1 && bounds.right <= c.right + 1 && bounds.bottom <= c.bottom + 1),
           overlay: getComputedStyle(media, "::after").backgroundImage.includes("linear-gradient"),
           copyInFront: Number(getComputedStyle(copy).zIndex) > Number(getComputedStyle(media).zIndex),
@@ -63,6 +66,7 @@ for (const locale of ["ru", "ro"]) {
       });
       expect(state.coversHero).toBe(true);
       expect(state.copyAboveBenefits).toBe(true);
+      expect(state.benefitsShown).toBe(width > 640);
       expect(state.textFits).toBe(true);
       expect(state.overlay).toBe(true);
       expect(state.copyInFront).toBe(true);

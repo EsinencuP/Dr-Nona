@@ -235,7 +235,7 @@ add(
 add(fixedRoute(
   "/privacypolicy",
   "Политика конфиденциальности",
-  "Данные обращений и хранилище браузера Dr. Nona Moldova. Рабочая версия политики; реквизиты оператора и сроки хранения требуют уточнения.",
+  "Как SC «VAINȘTEIN-SĂNĂTATE» SRL обрабатывает данные заказов, отзывов и браузера на сайте Dr. Nona Moldova: цели, сроки хранения и ваши права.",
   { indexable: false }
 ));
 
@@ -336,7 +336,7 @@ const localizedStaticCopy = {
     },
     "/privacypolicy": {
       title: "Politica de confidențialitate",
-      description: "Datele solicitărilor și stocarea în browser pentru Dr. Nona Moldova. Versiune de lucru; datele operatorului necesită precizare.",
+      description: "Cum prelucrează SC „VAINȘTEIN-SĂNĂTATE” SRL datele comenzilor, recenziilor și din browser pe site-ul Dr. Nona Moldova: scopuri, termene și drepturi.",
     },
     "/": {
       title: "Dr. Nona Moldova",

@@ -423,20 +423,22 @@
   }
 
   .home-hero {
-    min-height: calc(100svh - var(--header-height));
-    padding-bottom: 14px;
+    --hero-image-height: calc(180vw * 941 / 1672);
+    min-height: 0;
+    padding-bottom: 0;
   }
 
   .home-hero__inner {
-    min-height: 660px;
+    min-height: 0;
+    align-items: flex-start;
   }
 
   .hero-copy {
-    padding-block: 28px 320px;
+    padding-block: 24px calc(var(--hero-image-height) * 0.82);
   }
 
   .hero-copy h1 {
-    margin-bottom: 12px;
+    margin-bottom: 0;
     font-size: clamp(2.9rem, 13.2vw, 3.55rem);
   }
 
@@ -453,71 +455,22 @@
     font-size: clamp(1.55rem, 7.4vw, 2rem);
   }
 
-  .hero-lead {
-    display: block;
-    overflow: visible;
-    margin-bottom: 0;
-    font-size: var(--type-body-sm);
-    line-height: 1.58;
-  }
-
-  .hero-visual {
-    background-image: image-set(
-      url("/brand/hero/halo-complex-mobile.avif") type("image/avif"),
-      url("/brand/hero/halo-complex-mobile.webp") type("image/webp"),
-      url("/brand/hero/halo-complex-mobile.jpg") type("image/jpeg")
-    );
-    background-size: auto 68%;
-    background-position: 72% bottom;
-  }
-
-  .hero-benefits {
-    min-height: 88px;
-    display: flex;
-    margin-top: 20px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    scroll-snap-type: x mandatory;
-  }
-
-  .hero-benefits::-webkit-scrollbar {
+  .hero-lead,
+  .hero-benefits,
+  .hero-benefits__hint {
     display: none;
   }
 
-  .hero-benefit {
-    min-width: 100%;
-    flex: 0 0 100%;
-    padding: 14px 16px;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+  /* The landscape shot is sized by width so every product stays in frame;
+     the sky above it continues in the photo's own colour. */
+  .hero-visual {
+    background-color: rgb(150, 207, 246);
+    background-size: 180% auto;
+    background-position: right bottom;
   }
 
-  .hero-benefit:nth-child(3) {
-    border-left: 1px solid var(--line);
-  }
-
-  .hero-benefit:nth-child(n + 3) {
-    border-top: 0;
-  }
-
-  .hero-benefits__hint {
-    min-height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 7px;
-    margin-top: 7px;
-    color: var(--sea-700);
-    font-size: var(--type-caption);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .hero-benefits__hint svg {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 auto;
+  .hero-visual::after {
+    background: linear-gradient(180deg, rgb(239, 248, 251) 0%, rgba(239, 248, 251, 0.8) calc(100% - var(--hero-image-height)), rgba(239, 248, 251, 0) calc(100% - var(--hero-image-height) * 0.62));
   }
 
   .marquee-line > div {
@@ -1161,6 +1114,7 @@
 
   .footer-bottom {
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .site-footer {

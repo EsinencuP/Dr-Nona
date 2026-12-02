@@ -73,14 +73,18 @@ for (const locale of ["ru", "ro"] as const) {
     expect(await page.evaluate(() => sessionStorage.getItem("session_product_history"))).toBeNull();
   });
 
-  test(`${locale}: policy is localized, candid about missing details and linked from the notice`, async ({ page }) => {
+  test(`${locale}: policy is localized, names the operator and is linked from the notice`, async ({ page }) => {
     await page.goto(prefix);
     await page.locator('.privacy-notice a[href$="/privacypolicy"]').click();
     await expect(page).toHaveURL(`${prefix}/privacypolicy`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(locale === "ro" ? "Politica de confidențialitate" : "Политика конфиденциальности");
     await page.locator(".privacy-notice").getByRole("button", { name: reject, exact: true }).click();
-    await expect(page.locator(".privacy-page__status")).toBeVisible();
-    await expect(page.locator(".privacy-page #scope")).toContainText("1002600048250");
+    const operator = page.locator(".privacy-page__operator");
+    await expect(operator).toContainText("1002600048250");
+    await expect(operator).toContainText("Miron Costin 7");
+    await expect(operator.locator('a[href="mailto:dr.nona.md@gmail.com"]')).toBeVisible();
+    await expect(page.locator(".privacy-page")).not.toContainText(/ТРЕБУЕТ УТОЧНЕНИЯ|NECESITĂ PRECIZARE|TODO/u);
+    await expect(page.locator(".privacy-page #retention")).toContainText(locale === "ro" ? "3 ani" : "3 года");
     await expect(page.locator(".footer-brand > p")).toHaveCount(0);
     await expect(page.locator(".privacy-storage-list")).toContainText("session_product_history");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");

@@ -33,7 +33,7 @@ This file is generated from `docs/release-status.json`. Run `npm run release:sta
 
 | ID | Priority | Owner | Summary |
 |---|---|---|---|
-| `P0-CONTACT` | P0 | product | Productron CRM and Neon are connected, the existing bot can access the original chat, and the webhook is verified. Privacy approval and a live accepted order with confirmed Telegram delivery remain open. |
+| `P0-CONTACT` | P0 | product | Productron CRM and Neon are connected, the existing bot can access the original chat, and the webhook is verified. The privacy policy is final (D-079); a live accepted order with confirmed Telegram delivery remains open. |
 | `P0-LEGAL` | P0 | legal | Moldova legal review has not approved any regulated product claim. |
 | `P1-CI-PROTECTION` | P1 | engineering | The main-quality-gates ruleset requires the quality-gates check and blocks force pushes on main; a failing pull request has not yet demonstrated the block. |
 | `P1-SEO-ORIGIN` | P1 | engineering | The public catalogue is deployed at https://www.drnona.md. Live search-engine inspection remains pending. |
@@ -43,7 +43,6 @@ This file is generated from `docs/release-status.json`. Run `npm run release:sta
 
 ### `P0-CONTACT`
 
-- Approve the Moldova legal recipient, consent copy and retention policy.
 - Keep Productron CRM deployed from main with Neon, CONTACT_ALLOWED_ORIGINS=https://www.drnona.md and the shared proxy secret.
 - Verify successful and failed submissions, lost-response retry and review moderation from https://www.drnona.md without duplicate delivery.
 
